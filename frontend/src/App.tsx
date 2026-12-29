@@ -8,6 +8,7 @@ import {
     BT6_URL,
     FINDINGS,
     JOIN_URL,
+    PRIVATE_JOIN_URL,
     RELATED,
     ROLES,
     TALK_URL,
@@ -125,6 +126,17 @@ function Roles() {
             <div className="mt-8">
                 <JoinButton />
             </div>
+            <p className="mt-4 text-muted text-sm">
+                This opens a public GitHub issue. To join privately,{" "}
+                <a
+                    className="text-ink underline decoration-line underline-offset-4"
+                    href={PRIVATE_JOIN_URL}
+                    rel="noopener"
+                >
+                    use the form
+                </a>
+                .
+            </p>
         </>
     );
 }

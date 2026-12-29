@@ -13,7 +13,7 @@ Anything the robot sees or hears can end up moving it. Orange is untrusted.
 
 ## Get involved
 
-The founding group is being put together now. [Tell us what you would bring](https://forms.gle/WhCV6yz7tyAYgKkq9).
+The founding group is being put together now. [Open an issue](https://github.com/Miyamura80/botsec/issues/new?template=join.md) and tell us what you would bring, or ask your agent to do it. Issues are public. To join privately, [use the form](https://forms.gle/WhCV6yz7tyAYgKkq9).
 
 | Who | What you bring |
 |---|---|

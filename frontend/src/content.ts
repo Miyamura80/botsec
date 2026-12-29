@@ -1,4 +1,6 @@
-export const JOIN_URL = "https://forms.gle/WhCV6yz7tyAYgKkq9";
+export const JOIN_URL =
+    "https://github.com/Miyamura80/botsec/issues/new?template=join.md";
+export const PRIVATE_JOIN_URL = "https://forms.gle/WhCV6yz7tyAYgKkq9";
 export const TALK_URL = "https://www.youtube.com/watch?v=LZkdihOzfe4";
 export const BT6_URL = "https://bt6.gg";
 
