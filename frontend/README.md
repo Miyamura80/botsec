@@ -10,7 +10,7 @@ bun run lint
 ```
 
 - `src/content.ts` holds the lists, figures and links. Most text changes happen here.
-- `src/stack.ts` holds the layers and parts in the full-stack chart.
+- `src/stack.ts` holds the layers and parts in the full-stack chart, and `src/logos.ts` the brand marks shown in it.
 - `src/components/signal-figure.tsx` is the interactive drawing at the top of the page.
 - Orange (`--color-signal`) always means untrusted. Don't use it for buttons or decoration.
 - `public/og.png` is the link preview image (1200 x 630).

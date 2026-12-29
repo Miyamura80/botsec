@@ -152,7 +152,7 @@ export default function App() {
                     </Section>
                     <Section
                         id="scope"
-                        intro="A robot is a stack of software and hardware from many suppliers, and the long-term remit is all of it. The first version covers the AI planner, the layer that turns words into movement."
+                        intro="A robot is a stack of software and hardware from many suppliers, and the long-term remit is all of it. The first version covers the AI planner. Foundation model companies are moving into robotics, so a handful of models could end up steering many different robots."
                         tab="Scope"
                         title="The full stack, starting with the model"
                     >

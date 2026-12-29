@@ -1,4 +1,5 @@
 import type { StackIconName } from "./components/stack-icon";
+import type { LogoName } from "./logos";
 
 export type Kind = "software" | "hardware";
 
@@ -7,6 +8,10 @@ export interface Part {
     icon: StackIconName;
     name: string;
     detail: string;
+    /** Common examples of this part. */
+    logos?: LogoName[];
+    /** Spell the names out next to the marks. */
+    nameLogos?: boolean;
 }
 
 export interface Layer {
@@ -29,6 +34,7 @@ export const STACK: Layer[] = [
                 icon: "server",
                 name: "Cloud services and APIs",
                 detail: "Fleet API, identity provider, updates",
+                logos: ["aws", "googleCloud"],
             },
         ],
     },
@@ -41,7 +47,8 @@ export const STACK: Layer[] = [
                 kind: "software",
                 icon: "package",
                 name: "App packages and SDKs",
-                detail: "Android app, operator console, SDKs",
+                detail: "Mobile apps, operator console, SDKs",
+                logos: ["android", "apple"],
             },
         ],
     },
@@ -56,6 +63,8 @@ export const STACK: Layer[] = [
                 icon: "exchange",
                 name: "Hosted model API",
                 detail: "Inference requests and responses",
+                logos: ["claude", "gemini", "chatgpt"],
+                nameLogos: true,
             },
         ],
     },
@@ -69,12 +78,14 @@ export const STACK: Layer[] = [
                 icon: "layers",
                 name: "OS and middleware",
                 detail: "OS images, libraries, ROS 2 / DDS",
+                logos: ["ros", "linux", "ubuntu"],
             },
             {
                 kind: "hardware",
                 icon: "chip",
                 name: "Compute and connectivity",
                 detail: "Processor, accelerator, radios",
+                logos: ["nvidia", "arm", "qualcomm"],
             },
         ],
     },

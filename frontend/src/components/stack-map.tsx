@@ -1,3 +1,4 @@
+import { LOGOS, type LogoName } from "../logos";
 import { type Kind, type Layer, type Part, RELEASE_CHECKS, STACK } from "../stack";
 import { StackIcon } from "./stack-icon";
 
@@ -6,18 +7,50 @@ const KIND_STYLE: Record<Kind, string> = {
     hardware: "hatched",
 };
 
-function InputBox({ part }: { part: Part }) {
+function PartLogos({ logos, named }: { logos: LogoName[]; named?: boolean }) {
+    return (
+        <ul
+            aria-label="Common examples"
+            className={`flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 ${named ? "text-ink" : "text-muted"}`}
+        >
+            {logos.map((logo) => {
+                const { name, viewBox, path } = LOGOS[logo];
+                return (
+                    <li className="flex items-center gap-1.5 text-xs" key={logo} title={name}>
+                        <svg
+                            aria-hidden="true"
+                            className="h-[18px] w-auto min-w-[18px]"
+                            fill="currentColor"
+                            fillRule="evenodd"
+                            viewBox={viewBox}
+                        >
+                            <path d={path} />
+                        </svg>
+                        <span className={named ? undefined : "sr-only"}>{name}</span>
+                    </li>
+                );
+            })}
+        </ul>
+    );
+}
+
+function InputBox({ part, wide }: { part: Part; wide: boolean }) {
     return (
         <li
             className={`flex flex-1 gap-2.5 border border-line px-3 py-2.5 ${KIND_STYLE[part.kind]}`}
         >
             <StackIcon name={part.icon} />
-            <div>
-                <p className="text-sm">
-                    {part.name}
-                    <span className="sr-only"> ({part.kind})</span>
-                </p>
-                <p className="mt-0.5 text-muted text-xs">{part.detail}</p>
+            <div
+                className={`flex flex-1 flex-col gap-2.5 ${wide ? "sm:flex-row sm:items-center sm:justify-between" : "justify-between"}`}
+            >
+                <div>
+                    <p className="text-sm">
+                        {part.name}
+                        <span className="sr-only"> ({part.kind})</span>
+                    </p>
+                    <p className="mt-0.5 text-muted text-xs">{part.detail}</p>
+                </div>
+                {part.logos && <PartLogos logos={part.logos} named={part.nameLogos} />}
             </div>
         </li>
     );
@@ -54,7 +87,7 @@ function Row({ layer }: { layer: Layer }) {
             </svg>
             <ul className="flex flex-col gap-1.5 pl-6 sm:order-1 sm:pl-0 sm:flex-row">
                 {layer.inputs.map((part) => (
-                    <InputBox key={part.name} part={part} />
+                    <InputBox key={part.name} part={part} wide={layer.inputs.length === 1} />
                 ))}
             </ul>
         </div>
@@ -96,6 +129,9 @@ export function StackMap() {
                     </li>
                 ))}
             </ol>
+            <p className="mt-4 text-muted text-xs">
+                Logos are common examples. They don't imply involvement or endorsement.
+            </p>
 
             <h3 className="mt-12 font-medium">Checks across every layer</h3>
             <p className="mt-1 mb-5 text-muted text-sm">
