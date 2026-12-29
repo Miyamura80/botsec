@@ -9,22 +9,19 @@ An open community working out what a secure robot looks like, how to test for it
 
 Anything the robot sees or hears can end up moving it. Orange is untrusted.
 
-**[botsec.org](https://botsec.org)** · **[Get involved](https://forms.gle/WhCV6yz7tyAYgKkq9)**
+**[botsec.org](https://botsec.org)**
 
-## Quickstart
+## Get involved
 
-Paste this to your agent:
+The founding group is being put together now. [Tell us what you would bring](https://forms.gle/WhCV6yz7tyAYgKkq9).
 
-```text
-Set up botsec (https://github.com/Miyamura80/botsec) for me.
-If I only want to read about it, open https://botsec.org and stop there.
-If you run on my computer, clone the repo and start the website (needs Bun):
-  cd frontend
-  bun install
-  bun run dev
-Then show me http://localhost:5173 and help me suggest a change.
-Most lists and links are in frontend/src/content.ts. Follow CONTRIBUTING.md.
-```
+| Who | What you bring |
+|---|---|
+| Robot makers | Platforms, and what is practical to ship |
+| AI labs | How the models behind robots behave |
+| Security researchers | Findings, test cases and tools |
+| Insurers and buyers | What you need to see before you trust one |
+| Standards and policy | Where this fits with existing rules |
 
 ## Programme
 
@@ -54,18 +51,6 @@ Three pieces of work, developed in the open. Each one depends on the last, and w
 
 </details>
 
-## Get involved
-
-The founding group is being put together now. [Tell us what you would bring](https://forms.gle/WhCV6yz7tyAYgKkq9).
-
-| Who | What you bring |
-|---|---|
-| Robot makers | Platforms, and what is practical to ship |
-| AI labs | How the models behind robots behave |
-| Security researchers | Findings, test cases and tools |
-| Insurers and buyers | What you need to see before you trust one |
-| Standards and policy | Where this fits with existing rules |
-
 ## Limits
 
 | If you want | Today |
@@ -91,11 +76,11 @@ The founding group is being put together now. [Tell us what you would bring](htt
 </details>
 
 <details>
-<summary>Website commands</summary>
+<summary>Run or edit the website</summary>
 
 <br>
 
-Run these in `frontend/`:
+To edit the site, clone this repo and run these in `frontend/` (needs [Bun](https://bun.sh)). The local copy opens at `http://localhost:5173`. Most lists and links are in `frontend/src/content.ts`.
 
 | Command | What it does |
 |---|---|
