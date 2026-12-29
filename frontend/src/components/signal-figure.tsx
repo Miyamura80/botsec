@@ -94,6 +94,30 @@ function Inputs() {
     );
 }
 
+/** The same sources as a row, for screens too narrow to show the left margin. */
+function InputKey() {
+    return (
+        <ul className="mb-6 grid grid-cols-2 gap-3 px-5 text-muted text-xs sm:flex sm:justify-between sm:px-8 min-[1240px]:hidden">
+            {INPUTS.map(({ id, hostile }) => (
+                <li className="flex items-center gap-2" key={id}>
+                    <svg
+                        aria-hidden="true"
+                        className={`size-8 shrink-0 ${hostile ? "text-signal" : "text-muted"}`}
+                        fill="none"
+                        stroke="currentColor"
+                        strokeLinejoin="round"
+                        viewBox="-16 -16 32 32"
+                    >
+                        <circle r="15" />
+                        <InputGlyph id={id} />
+                    </svg>
+                    {INPUT_LABELS[id]}
+                </li>
+            ))}
+        </ul>
+    );
+}
+
 function Lane({ lane }: { lane: (typeof LANES)[number] }) {
     const { y, index, hijacked, label } = lane;
     const wire = `M330 122C366 122 366 ${y} ${GATE_X} ${y}`;
@@ -178,6 +202,7 @@ export function SignalFigure() {
     const [checked, setChecked] = useState(false);
     return (
         <figure className="figure" data-checked={checked}>
+            <InputKey />
             <div className="relative aspect-[800/312]">
                 <svg
                     aria-label="Speech, signs and QR codes reach a robot dog's camera and microphone, then pass through its AI model to its twelve motors."
