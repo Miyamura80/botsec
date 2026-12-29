@@ -29,7 +29,7 @@ export function Sidebar() {
             <div className="xl:w-full xl:bg-white xl:pb-4">
                 <a className="flex min-h-11 items-center gap-2 font-display xl:min-h-0 text-xl leading-none" href="#home">
                     <Mark />
-                    botsec
+                    botsec <span className="text-muted">(WIP)</span>
                 </a>
                 <nav aria-label="Main" className="mt-7 hidden xl:block">
                     <ul className="text-sm">

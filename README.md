@@ -1,4 +1,4 @@
-# botsec
+# botsec (WIP)
 
 Open security standards for robots: a baseline, a testing guide and public scorecards, starting with the AI model layer.
 
