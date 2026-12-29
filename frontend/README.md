@@ -16,3 +16,7 @@ bun run lint
 - `public/og.png` is the link preview image (1200 x 630).
 
 Only publish research figures that have already been shown publicly.
+
+## Deployment
+
+`.github/workflows/deploy-site.yaml` publishes this folder to GitHub Pages whenever a change to it reaches `main`. The repository's Pages source must be set to "GitHub Actions". The custom domain is set on the same settings page.
