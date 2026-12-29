@@ -97,7 +97,7 @@ function Inputs() {
 /** The same sources as a row, for screens too narrow to show the left margin. */
 function InputKey() {
     return (
-        <ul className="mb-6 grid grid-cols-2 gap-3 px-5 text-muted text-xs sm:flex sm:justify-between sm:px-8 min-[1240px]:hidden">
+        <ul className="mb-6 grid grid-cols-2 gap-3 px-5 text-muted text-xs sm:flex sm:justify-between sm:px-8 min-[77.5rem]:hidden">
             {INPUTS.map(({ id, hostile }) => (
                 <li className="flex items-center gap-2" key={id}>
                     <svg
