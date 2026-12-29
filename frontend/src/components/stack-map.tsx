@@ -3,30 +3,24 @@ import { type Kind, type Layer, type Part, RELEASE_CHECKS, STACK } from "../stac
 import { StackIcon } from "./stack-icon";
 
 const KIND_STYLE: Record<Kind, string> = {
-    software: "bg-white",
-    hardware: "hatched",
+    software: "bg-software border-software-edge [&>svg]:text-software-ink",
+    hardware: "hatched border-hardware-edge [&>svg]:text-hardware-ink",
 };
 
-function PartLogos({ logos, named }: { logos: LogoName[]; named?: boolean }) {
+const LAYER_STYLE = "bg-layer border-layer-edge [&>svg]:text-layer-ink";
+const RECOVERY_STYLE = "bg-recovery border-recovery-edge [&>svg]:text-recovery-ink";
+
+function PartLogos({ logos }: { logos: LogoName[] }) {
     return (
         <ul
             aria-label="Common examples"
-            className={`flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 ${named ? "text-ink" : "text-muted"}`}
+            className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1"
         >
             {logos.map((logo) => {
-                const { name, viewBox, path } = LOGOS[logo];
+                const { name, src } = LOGOS[logo];
                 return (
-                    <li className="flex items-center gap-1.5 text-xs" key={logo} title={name}>
-                        <svg
-                            aria-hidden="true"
-                            className="h-[18px] w-auto min-w-[18px]"
-                            fill="currentColor"
-                            fillRule="evenodd"
-                            viewBox={viewBox}
-                        >
-                            <path d={path} />
-                        </svg>
-                        <span className={named ? undefined : "sr-only"}>{name}</span>
+                    <li key={logo}>
+                        <img alt={name} className="h-5 w-auto max-w-7 object-contain" src={src} title={name} />
                     </li>
                 );
             })}
@@ -37,7 +31,7 @@ function PartLogos({ logos, named }: { logos: LogoName[]; named?: boolean }) {
 function InputBox({ part, wide }: { part: Part; wide: boolean }) {
     return (
         <li
-            className={`flex flex-1 gap-2.5 border border-line px-3 py-2.5 ${KIND_STYLE[part.kind]}`}
+            className={`flex flex-1 gap-2.5 border px-3 py-2.5 ${KIND_STYLE[part.kind]}`}
         >
             <StackIcon name={part.icon} />
             <div
@@ -50,18 +44,18 @@ function InputBox({ part, wide }: { part: Part; wide: boolean }) {
                     </p>
                     <p className="mt-0.5 text-muted text-xs">{part.detail}</p>
                 </div>
-                {part.logos && <PartLogos logos={part.logos} named={part.nameLogos} />}
+                {part.logos && <PartLogos logos={part.logos} />}
             </div>
         </li>
     );
 }
 
 /** Inputs on the left feed the deployed layer on the right; stacked on phones. */
-function Row({ layer }: { layer: Layer }) {
+function Row({ layer, tone = LAYER_STYLE }: { layer: Layer; tone?: string }) {
     return (
         <div className="grid gap-1.5 sm:grid-cols-[1fr_28px_208px] sm:gap-0">
             <div
-                className={`flex items-center gap-2.5 border px-3 py-2.5 sm:order-3 ${layer.first ? "border-ink" : "border-[#b9babf]"}`}
+                className={`flex items-center gap-2.5 border px-3 py-2.5 sm:order-3 ${tone} ${layer.first ? "border-ink!" : ""}`}
             >
                 <StackIcon name={layer.icon} />
                 <div className="flex-1">
@@ -78,7 +72,7 @@ function Row({ layer }: { layer: Layer }) {
             </div>
             <svg
                 aria-hidden="true"
-                className={`hidden h-2 w-7 self-center sm:order-2 sm:block ${layer.first ? "text-ink" : "text-[#8b8c92]"}`}
+                className={`hidden h-2 w-7 self-center sm:order-2 sm:block ${layer.first ? "text-ink" : "text-layer-ink"}`}
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 28 8"
@@ -111,11 +105,11 @@ export function StackMap() {
         <div>
             <ul className="mb-6 flex gap-5 text-muted text-xs">
                 <li className="flex items-center gap-2">
-                    <span className="size-3.5 border border-[#8b8c92] bg-white" />
+                    <span className="size-3.5 border border-software-ink bg-software" />
                     Software
                 </li>
                 <li className="flex items-center gap-2">
-                    <span className="hatched size-3.5 border border-[#8b8c92]" />
+                    <span className="hatched size-3.5 border border-hardware-ink" />
                     Hardware
                 </li>
             </ul>
@@ -138,7 +132,7 @@ export function StackMap() {
                 Know where each part came from before it ships, and be able to go back.
             </p>
             <ColumnTitles from="From suppliers" to="On the robot" />
-            <Row layer={RELEASE_CHECKS} />
+            <Row layer={RELEASE_CHECKS} tone={RECOVERY_STYLE} />
         </div>
     );
 }

@@ -10,8 +10,6 @@ export interface Part {
     detail: string;
     /** Common examples of this part. */
     logos?: LogoName[];
-    /** Spell the names out next to the marks. */
-    nameLogos?: boolean;
 }
 
 export interface Layer {
@@ -64,7 +62,6 @@ export const STACK: Layer[] = [
                 name: "Hosted model API",
                 detail: "Inference requests and responses",
                 logos: ["claude", "gemini", "chatgpt"],
-                nameLogos: true,
             },
         ],
     },

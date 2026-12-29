@@ -9,6 +9,20 @@
     --color-wash: #f4f4f5;
     /* Reserved for anything untrusted. Never decorative, never a button. */
     --color-signal: #e0440e;
+
+    /* Full-stack chart. */
+    --color-software: #f4f0fd;
+    --color-software-edge: #d5c8f3;
+    --color-software-ink: #6741c0;
+    --color-hardware: #e8f5f7;
+    --color-hardware-edge: #b5dbe2;
+    --color-hardware-ink: #14748a;
+    --color-layer: #fdf5e2;
+    --color-layer-edge: #e8d39c;
+    --color-layer-ink: #8a6206;
+    --color-recovery: #e9f6ec;
+    --color-recovery-edge: #b3dcbd;
+    --color-recovery-ink: #28793f;
 }
 
 @layer base {
@@ -65,12 +79,12 @@
     }
 }
 
-/* Hardware, matching the motor lanes in the hero figure. */
+/* Hardware keeps a pattern so it does not rely on colour alone. */
 .hatched {
     background: repeating-linear-gradient(
         135deg,
-        #fff 0 3px,
-        #efeff1 3px 5px
+        var(--color-hardware) 0 3px,
+        #deeff2 3px 5px
     );
 }
 
