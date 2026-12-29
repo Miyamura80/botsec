@@ -33,40 +33,6 @@ export const FINDINGS = [
     },
 ];
 
-export const LAYERS = [
-    {
-        name: "Sensors",
-        role: "What the robot sees and hears",
-        detail: "Cameras, microphones and LiDAR take in whatever is in the room, including text and speech an attacker put there.",
-    },
-    {
-        name: "Model",
-        role: "What it decides to do",
-        detail: "The AI planner turns perception into instructions. Version 1 asks how it can be steered by the wrong person, and how to test for that repeatably.",
-        first: true,
-    },
-    {
-        name: "Runtime",
-        role: "What carries the decision",
-        detail: "Middleware, libraries and operating system images pass commands between the planner and the hardware.",
-    },
-    {
-        name: "Network",
-        role: "Who else can reach it",
-        detail: "Fleet services, companion apps and update channels can all issue instructions from outside the robot.",
-    },
-    {
-        name: "Firmware",
-        role: "What the hardware trusts",
-        detail: "Bootloaders and controller firmware decide which code is allowed to run at all.",
-    },
-    {
-        name: "Motors",
-        role: "What moves",
-        detail: "The last point at which an unsafe command can be refused before it becomes motion.",
-    },
-];
-
 export const RELATED = [
     {
         name: "Robotics Top 10",

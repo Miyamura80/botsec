@@ -1,13 +1,13 @@
-import { ArrowOut, Plus } from "./components/icons";
+import { ArrowOut } from "./components/icons";
 import { ProgrammeLoop } from "./components/programme-loop";
 import { Section } from "./components/section";
 import { Sidebar } from "./components/sidebar";
 import { SignalFigure } from "./components/signal-figure";
+import { StackMap } from "./components/stack-map";
 import {
     BT6_URL,
     FINDINGS,
     JOIN_URL,
-    LAYERS,
     RELATED,
     ROLES,
     TALK_URL,
@@ -84,28 +84,6 @@ function Findings() {
     );
 }
 
-function Layers() {
-    return (
-        <div className="border-line border-t">
-            {LAYERS.map(({ name, role, detail, first }) => (
-                <details className="group border-line border-b" key={name} name="layers" open={first}>
-                    <summary className="flex min-h-12 cursor-pointer list-none items-center gap-4">
-                        <span className="w-20 shrink-0">{name}</span>
-                        <span className="flex-1 text-muted text-sm">{role}</span>
-                        {first && (
-                            <span className="rounded-sm border border-ink px-1.5 text-xs">
-                                Version 1
-                            </span>
-                        )}
-                        <Plus />
-                    </summary>
-                    <p className="max-w-[58ch] pb-5 text-muted text-sm sm:pl-24">{detail}</p>
-                </details>
-            ))}
-        </div>
-    );
-}
-
 function Related() {
     return (
         <ul className="border-line border-t">
@@ -174,11 +152,11 @@ export default function App() {
                     </Section>
                     <Section
                         id="scope"
-                        intro="The long-term remit is the whole robot. The first version covers the model, the newest layer and the one that turns words into movement."
+                        intro="A robot is a stack of software and hardware from many suppliers, and the long-term remit is all of it. The first version covers the AI planner, the layer that turns words into movement."
                         tab="Scope"
-                        title="Starting with the model"
+                        title="The full stack, starting with the model"
                     >
-                        <Layers />
+                        <StackMap />
                     </Section>
                     <Section
                         id="related"

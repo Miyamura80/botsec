@@ -30,18 +30,3 @@ export function ArrowOut() {
         </svg>
     );
 }
-
-export function Plus() {
-    return (
-        <svg
-            aria-hidden="true"
-            className="size-3 shrink-0 transition-transform duration-150 group-open:rotate-45"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.25"
-            viewBox="0 0 12 12"
-        >
-            <path d="M6 1v10M1 6h10" />
-        </svg>
-    );
-}
