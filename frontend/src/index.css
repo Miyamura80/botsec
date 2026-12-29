@@ -1,1 +1,105 @@
 @import "tailwindcss";
+
+@theme {
+    --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
+    --font-display: "Newsreader Variable", "Times New Roman", serif;
+    --color-ink: #232429;
+    --color-muted: #66676d;
+    --color-line: #e5e5e8;
+    --color-wash: #f4f4f5;
+    /* Reserved for anything untrusted. Never decorative, never a button. */
+    --color-signal: #e0440e;
+
+    /* Full-stack chart. */
+    --color-software: #f4f0fd;
+    --color-software-edge: #d5c8f3;
+    --color-software-ink: #6741c0;
+    --color-hardware: #e8f5f7;
+    --color-hardware-edge: #b5dbe2;
+    --color-hardware-ink: #14748a;
+    --color-layer: #fdf5e2;
+    --color-layer-edge: #e8d39c;
+    --color-layer-ink: #8a6206;
+    --color-recovery: #e9f6ec;
+    --color-recovery-edge: #b3dcbd;
+    --color-recovery-ink: #28793f;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 5rem;
+    }
+    body {
+        @apply bg-white font-sans text-[15px] leading-normal tracking-[0.01em] text-ink antialiased;
+    }
+    h1,
+    h2 {
+        @apply font-display text-[28px] leading-tight tracking-[-0.02em] text-balance;
+    }
+    :focus-visible {
+        outline: 2px solid var(--color-ink);
+        outline-offset: 3px;
+    }
+}
+
+/* ---------- Hero figure ---------- */
+
+.figure text {
+    font-size: 10px;
+    fill: var(--color-muted);
+}
+.figure .tall text {
+    font-size: 11px;
+}
+
+.hostile,
+.hostile-stop {
+    transition: opacity 250ms ease;
+}
+.figure[data-checked="true"] .hostile,
+.figure[data-checked="false"] .hostile-stop {
+    opacity: 0;
+}
+.figure .normal {
+    transition: opacity 250ms ease;
+    opacity: 0;
+}
+.figure[data-checked="true"] .normal {
+    opacity: 1;
+}
+
+.pulse {
+    offset-rotate: 0deg;
+    animation: travel var(--duration, 5s) linear var(--delay, 0s) infinite;
+}
+@keyframes travel {
+    from {
+        offset-distance: 0%;
+    }
+    to {
+        offset-distance: 100%;
+    }
+}
+
+/* Hardware keeps a pattern so it does not rely on colour alone. */
+.hatched {
+    background: repeating-linear-gradient(
+        135deg,
+        var(--color-hardware) 0 3px,
+        #deeff2 3px 5px
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .pulse {
+        animation: none;
+        offset-distance: var(--rest, 50%);
+    }
+    .figure * {
+        transition: none;
+    }
+}
