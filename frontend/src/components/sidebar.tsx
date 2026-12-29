@@ -25,9 +25,9 @@ function useActiveSection() {
 export function Sidebar() {
     const active = useActiveSection();
     return (
-        <header className="sticky top-0 z-10 flex h-16 items-center justify-between bg-white/90 px-5 backdrop-blur-sm sm:px-8 xl:h-screen xl:max-h-[900px] xl:w-[170px] xl:flex-col xl:items-start xl:bg-transparent xl:px-0 xl:pt-[124px] xl:pb-10 xl:backdrop-blur-none">
+        <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-line border-b bg-white px-5 sm:px-8 xl:h-screen xl:max-h-[900px] xl:w-[170px] xl:flex-col xl:items-start xl:border-b-0 xl:bg-transparent xl:px-0 xl:pt-[124px] xl:pb-10">
             <div className="xl:w-full xl:bg-white xl:pb-4">
-                <a className="flex items-center gap-2 font-display text-xl leading-none" href="#home">
+                <a className="flex min-h-11 items-center gap-2 font-display xl:min-h-0 text-xl leading-none" href="#home">
                     <Mark />
                     botsec
                 </a>

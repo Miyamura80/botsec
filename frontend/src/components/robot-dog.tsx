@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { type CSSProperties, useId } from "react";
 
 type Point = [number, number];
 
@@ -143,6 +143,8 @@ function SignalPath() {
 
 /** Cutaway of a quadruped, facing left towards whatever it perceives. */
 export function RobotDog() {
+    // The page holds two copies of the dog, so clip ids must be unique.
+    const id = useId();
     return (
         <g strokeLinejoin="round">
             <Leg far foot={[152, 280]} hip={[144, 146]} knee={[196, 207]} />
@@ -150,8 +152,8 @@ export function RobotDog() {
             <path d="M20 286.5h335" stroke={SOFT} />
             <path d="M172 101l5-9h42l5 9M186 92v-6q0-3 3-3h18q3 0 3 3v6" fill="#fff" stroke={INK} />
             <path d={LIDAR} fill={DARK} />
-            <Shell d={BODY} id="body-shell" />
-            <Shell d={HEAD} id="head-shell" />
+            <Shell d={BODY} id={`${id}-body`} />
+            <Shell d={HEAD} id={`${id}-head`} />
             <Electronics />
             <Leg foot={[131, 280]} hip={[124, 146]} knee={[183, 205]} />
             <Leg foot={[290, 280]} hip={[283, 146]} knee={[342, 205]} />

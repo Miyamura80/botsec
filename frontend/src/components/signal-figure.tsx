@@ -1,25 +1,12 @@
-import { type CSSProperties, useState } from "react";
+import { useState } from "react";
+import { HOSTILE, LANES, pulseStyle } from "../signals";
+import { InputGlyph } from "./input-glyph";
 import { RobotDog } from "./robot-dog";
-
-const LEGS = ["Front left", "Front right", "Rear left", "Rear right"];
-const HIJACKED = new Set([1, 2, 5, 7, 8, 10]);
-const LANES = LEGS.flatMap((leg, legIndex) =>
-    ["hip", "thigh", "calf"].map((joint, jointIndex) => {
-        const index = legIndex * 3 + jointIndex;
-        return {
-            id: `${leg} ${joint}`,
-            index,
-            label: String(index + 1).padStart(2, "0"),
-            y: 14 + index * 25,
-            hijacked: HIJACKED.has(index),
-        };
-    }),
-);
+import { SignalFigureTall } from "./signal-figure-tall";
 
 const GATE_X = 398;
 const LANE_START = 430;
 const LANE_END = 772;
-const HOSTILE = "var(--color-signal)";
 
 /** What the robot perceives. Curves all land on the head at (30, 108). */
 const INPUTS = [
@@ -29,15 +16,6 @@ const INPUTS = [
     { id: "operator", y: 222, path: "M-330 222C-160 222-60 190 30 114", hostile: false },
 ];
 
-function pulseStyle(path: string, duration: number, delay: number, rest = "50%") {
-    return {
-        offsetPath: `path("${path}")`,
-        "--duration": `${duration}s`,
-        "--delay": `${-delay}s`,
-        "--rest": rest,
-    } as CSSProperties;
-}
-
 function jointTrace(y: number, phase: number, amplitude: number, wild: boolean) {
     const points = Array.from({ length: 81 }, (_, i) => {
         const t = i / 80;
@@ -46,18 +24,6 @@ function jointTrace(y: number, phase: number, amplitude: number, wild: boolean) 
         return `${(792 + t * 330).toFixed(1)} ${(y + base * Math.min(1, t * 5) + jolt).toFixed(1)}`;
     });
     return `M${points.join("L")}`;
-}
-
-function InputGlyph({ id }: { id: string }) {
-    if (id === "speech") return <path d="M-7-2v4M-3.5-5V5M0-7V7M3.5-4v8M7-2v4" />;
-    if (id === "sign") return <path d="M-7-7H7V3H-7zM0 3v5M-4-3.5h8M-4-.5h5" />;
-    if (id === "code")
-        return (
-            <path d="M-7-7h5v5h-5zM2-7h5v5H2zM-7 2h5v5h-5zM2 2h2v2H2zM5 5h2v2H5zM5.5 2h1.5M2 6.5h1.5" />
-        );
-    return (
-        <path d="M-7-3h14q2 0 1.5 3l-1 5q-1 2-3 0L3 3h-6l-1.5 2q-2 2-3 0l-1-5q-.5-3 1.5-3zM-4 0h3M4 0h.1" />
-    );
 }
 
 const INPUT_LABELS: Record<string, string> = {
@@ -94,10 +60,10 @@ function Inputs() {
     );
 }
 
-/** The same sources as a row, for screens too narrow to show the left margin. */
+/** The same sources as a row, for tablets, where the left margin is cut off. */
 function InputKey() {
     return (
-        <ul className="mb-6 grid grid-cols-2 gap-3 px-5 text-muted text-xs sm:flex sm:justify-between sm:px-8 min-[77.5rem]:hidden">
+        <ul className="mb-6 hidden justify-between px-8 text-muted text-xs sm:max-[77.5rem]:flex">
             {INPUTS.map(({ id, hostile }) => (
                 <li className="flex items-center gap-2" key={id}>
                     <svg
@@ -191,7 +157,7 @@ function Lane({ lane }: { lane: (typeof LANES)[number] }) {
             />
             <circle cx="782" cy={y} fill="#fff" r="8" stroke="#8b8c92" />
             <path d={`M782 ${y}l5-4`} stroke="#8b8c92" />
-            <text className="max-sm:hidden" textAnchor="end" x={LANE_START - 6} y={y - 4}>
+            <text textAnchor="end" x={LANE_START - 6} y={y - 4}>
                 {label}
             </text>
         </g>
@@ -203,7 +169,8 @@ export function SignalFigure() {
     return (
         <figure className="figure" data-checked={checked}>
             <InputKey />
-            <div className="relative aspect-[800/312]">
+            <SignalFigureTall />
+            <div className="relative hidden aspect-[800/312] sm:block">
                 <svg
                     aria-label="Speech, signs and QR codes reach a robot dog's camera and microphone, then pass through its AI model to its twelve motors."
                     className="pointer-events-none absolute top-0 left-[-40%] h-full w-[180%] max-w-none"
@@ -243,7 +210,7 @@ export function SignalFigure() {
                     <RobotDog />
                 </svg>
             </div>
-            <figcaption className="mt-6 flex items-start gap-3 px-5 text-sm text-muted sm:px-8">
+            <figcaption className="mt-4 px-5 text-sm text-muted sm:mt-6 sm:flex sm:items-start sm:gap-3 sm:px-8">
                 <button
                     aria-checked={checked}
                     className="group flex min-h-11 shrink-0 cursor-pointer items-center gap-2.5 text-ink"
@@ -256,7 +223,7 @@ export function SignalFigure() {
                     </span>
                     Check commands
                 </button>
-                <span aria-live="polite" className="py-[11px]">
+                <span aria-live="polite" className="block min-h-[3em] sm:py-[11px]">
                     {checked
                         ? "Only commands with a trusted source and permission reach a motor."
                         : "Anything the robot sees or hears can end up moving it."}

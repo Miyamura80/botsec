@@ -49,6 +49,9 @@
     font-size: 10px;
     fill: var(--color-muted);
 }
+.figure .tall text {
+    font-size: 11px;
+}
 
 .hostile,
 .hostile-stop {

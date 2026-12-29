@@ -43,7 +43,7 @@ function Hero() {
                     <JoinButton />
                 </div>
             </div>
-            <div className="mt-16">
+            <div className="mt-12 sm:mt-16">
                 <SignalFigure />
             </div>
         </section>
@@ -56,7 +56,7 @@ function Findings() {
             <ul className="grid gap-10 sm:grid-cols-3 sm:gap-8">
                 {FINDINGS.map(({ figure, exposed, total, text }) => (
                     <li key={figure}>
-                        <div aria-hidden="true" className={`flex h-9 flex-wrap content-end gap-1.5 ${total > 12 ? "max-w-[174px]" : ""}`}>
+                        <div aria-hidden="true" className={`flex flex-wrap content-end sm:h-9 gap-1.5 ${total > 12 ? "max-w-[174px]" : ""}`}>
                             {Array.from({ length: total }, (_, i) => (
                                 <span
                                     className={`size-3 rounded-full border ${i < exposed ? "border-signal bg-signal" : "border-[#8b8c92]"}`}
@@ -94,10 +94,12 @@ function Related() {
                         href={url}
                         rel="noopener"
                     >
-                        <span className="flex-1 decoration-line underline-offset-4 group-hover:underline">
-                            {name}
+                        <span className="flex flex-1 flex-col sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                            <span className="decoration-line underline-offset-4 group-hover:underline">
+                                {name}
+                            </span>
+                            <span className="text-muted text-sm">{by}</span>
                         </span>
-                        <span className="text-right text-muted text-sm">{by}</span>
                         <ArrowOut />
                     </a>
                 </li>
@@ -177,9 +179,9 @@ export default function App() {
                 </main>
             </div>
             <footer className="border-line border-t bg-wash">
-                <div className="mx-auto flex max-w-[800px] justify-between gap-4 px-5 py-10 text-muted text-sm sm:px-8 xl:max-w-[1208px] xl:px-0">
+                <div className="mx-auto flex max-w-[800px] items-center justify-between gap-4 px-5 py-10 text-muted text-sm sm:px-8 xl:max-w-[1208px] xl:px-0">
                     <span>botsec, security for physical AI</span>
-                    <a className="hover:text-ink" href="#home">
+                    <a className="-my-3 flex min-h-11 items-center hover:text-ink" href="#home">
                         Back to top
                     </a>
                 </div>
