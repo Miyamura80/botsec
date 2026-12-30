@@ -1,3 +1,4 @@
+import blackHat from "./assets/orgs/black-hat.webp";
 import bt6 from "./assets/orgs/bt6.webp";
 import defCon from "./assets/orgs/def-con.webp";
 import dropbox from "./assets/orgs/dropbox.svg";
@@ -10,8 +11,9 @@ import thinkAwesome from "./assets/orgs/thinkawesome.webp";
 import wayve from "./assets/orgs/wayve.webp";
 import zenity from "./assets/orgs/zenity.webp";
 
-/** Square marks of the organisations contributors belong to. */
+/** Square marks of the organisations and events contributors are tied to. */
 export const ORGS = {
+    blackHat: { name: "Black Hat speaker", src: blackHat },
     bt6: { name: "BT6", src: bt6 },
     defCon: { name: "DEF CON", src: defCon },
     dropbox: { name: "Dropbox", src: dropbox },
