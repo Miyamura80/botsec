@@ -1,10 +1,12 @@
-import { JOIN_URL, REPO_URL } from "../content";
+import { JOIN_URL, REPO_URL, TOP_10_PATH } from "../content";
 import { GitHubMark, Mark } from "./icons";
+import { Soon } from "./soon";
 import { TocMenu } from "./toc/toc-menu";
 import type { Toc } from "./toc/use-toc";
 
 const SITE_LINKS = [
     { label: "Home", href: "/" },
+    { label: "Top 10", href: TOP_10_PATH, soon: true },
     { label: "Contributors", href: "/contributors" },
     { label: "GitHub", href: REPO_URL },
     { label: "Join", href: JOIN_URL },
@@ -19,7 +21,7 @@ function SiteLinks({ here }: { here: string }) {
     return (
         <nav aria-label="Site" className="mt-6.5">
             <ul className="text-sm tracking-[0.02em]">
-                {SITE_LINKS.map(({ label, href }) => (
+                {SITE_LINKS.map(({ label, href, soon }) => (
                     <li className="last:mt-6" key={label}>
                         <a
                             aria-current={href === here ? "page" : undefined}
@@ -28,6 +30,7 @@ function SiteLinks({ here }: { here: string }) {
                         >
                             {href === REPO_URL && <GitHubMark />}
                             {label}
+                            {soon && <> <Soon /></>}
                         </a>
                     </li>
                 ))}
@@ -49,7 +52,7 @@ export function Sidebar({ toc }: { toc: Toc }) {
                     botsec <span className="text-muted">(WIP)</span>
                 </a>
                 <div className="hidden rail:block">
-                    <SiteLinks here={toc.here ? "/" : "/contributors"} />
+                    <SiteLinks here={toc.here ? "/" : `/${toc.section}`} />
                 </div>
             </div>
             <TocMenu toc={toc} />
