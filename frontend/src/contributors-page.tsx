@@ -18,6 +18,7 @@ export function ContributorsPage() {
                     <JoinButton />
                 </div>
                 <p className="mt-4 text-muted text-sm">
+                    Logos show people's own affiliations and awards. They don't imply endorsement.
                     Changes to this site are listed{" "}
                     <a
                         className="text-ink underline decoration-line underline-offset-4"

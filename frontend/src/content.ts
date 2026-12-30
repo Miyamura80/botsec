@@ -10,6 +10,7 @@ import plinyPhoto from "./assets/people/pliny.webp";
 import seanHopkinsPhoto from "./assets/people/sean-hopkins.webp";
 import lasVegasTalkStill from "./assets/videos/las-vegas-talk.webp";
 import sleeperDemoStill from "./assets/videos/sleeper-demo.webp";
+import type { OrgName } from "./orgs";
 
 export const REPO_URL = "https://github.com/Miyamura80/botsec";
 export const JOIN_URL = `${REPO_URL}/issues/new?template=join.md`;
@@ -129,6 +130,8 @@ export interface Contributor {
     /** Where they presented the research. */
     talks?: string[];
     detail?: string;
+    /** Logos shown on the contributors page. */
+    orgs?: OrgName[];
     url?: string;
 }
 
@@ -148,6 +151,7 @@ export const CONTRIBUTORS: Contributor[] = [
         badge: "DC",
         photo: danielCuthbertPhoto,
         role: "Founding member of OWASP",
+        orgs: ["owasp"],
         detail: "One of the original editors of the OWASP Testing Guide, and a project lead of its Application Security Verification Standard (ASVS)",
         url: "https://x.com/dcuthbert",
     },
@@ -156,6 +160,7 @@ export const CONTRIBUTORS: Contributor[] = [
         badge: "PL",
         photo: plinyPhoto,
         role: "Directs frontier-model research, BT6",
+        orgs: ["bt6"],
         talks: [VEGAS, EUROPE],
         url: "https://x.com/elder_plinius",
     },
@@ -165,6 +170,7 @@ export const CONTRIBUTORS: Contributor[] = [
         badge: "PD",
         photo: philipDurseyPhoto,
         role: "Managing Director, BT6",
+        orgs: ["bt6"],
         talks: [VEGAS],
     },
     {
@@ -173,6 +179,7 @@ export const CONTRIBUTORS: Contributor[] = [
         badge: "AW",
         photo: adrianWoodPhoto,
         role: "Creator of the Offensive ML Playbook",
+        orgs: ["dropbox"],
         detail: "Offensive security engineer at Dropbox, and BT6 red team",
         talks: [VEGAS, EUROPE],
         url: "https://x.com/whitehacksec",
@@ -183,6 +190,7 @@ export const CONTRIBUTORS: Contributor[] = [
         badge: "AD",
         photo: adsDawsonPhoto,
         role: "Technical lead, OWASP GenAI Security Project",
+        orgs: ["owasp", "remoteThreat"],
         detail: "AI security researcher at RemoteThreat, and BT6 red team",
         talks: [VEGAS],
     },
@@ -192,6 +200,7 @@ export const CONTRIBUTORS: Contributor[] = [
         badge: "DF",
         photo: dustinFarleyPhoto,
         role: "Senior AI security engineer, Lakera",
+        orgs: ["lakera"],
         detail: "BT6 red team",
         talks: [VEGAS],
     },
@@ -201,6 +210,7 @@ export const CONTRIBUTORS: Contributor[] = [
         badge: "SH",
         photo: seanHopkinsPhoto,
         role: "Red team lead and DEF CON Black Badge winner",
+        orgs: ["defCon"],
         detail: "BT6 red team",
         talks: [VEGAS, EUROPE],
         url: "https://www.linkedin.com/in/sean-hopkins",
@@ -211,6 +221,7 @@ export const CONTRIBUTORS: Contributor[] = [
         badge: "MT",
         photo: mikeTakahashiPhoto,
         role: "AI red team researcher, Zenity",
+        orgs: ["zenity"],
         detail: "Bug bounty hunter, and BT6 red team. Credited in the Black Hat USA 2026 talk",
         url: "https://x.com/TakSec",
     },
@@ -220,7 +231,8 @@ export const CONTRIBUTORS: Contributor[] = [
         badge: "AM",
         photo: andreasMakrisPhoto,
         role: "Robot security researcher",
-        detail: "Credited in the Black Hat USA 2026 talk",
+        orgs: ["thinkAwesome"],
+        detail: "Owner of thinkAwesome. Credited in the Black Hat USA 2026 talk",
         url: "https://x.com/Bin4ryDigit",
     },
 ];
