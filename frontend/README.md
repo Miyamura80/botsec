@@ -1,6 +1,6 @@
 # botsec.org
 
-The public site for botsec. Vite, React and Tailwind, with no backend.
+The public site for botsec. Vite, Preact and Tailwind, with no backend.
 
 ```bash
 bun install
@@ -16,3 +16,10 @@ bun run lint
 - `public/og.png` is the link preview image (1200 x 630).
 
 Only publish research figures that have already been shown publicly.
+
+## What keeps it fast
+
+- `prerender.ts` writes each page's finished HTML at build time, styles included. A new page needs an entry in `vite.config.ts` and `src/pages.tsx`.
+- Code imports from `react`, and the build swaps in Preact.
+- The fonts in `src/assets/fonts` hold Latin characters only, in weight 400, plus 500 for Hanken Grotesk.
+- `Caddyfile.template` is what Railway serves the site with. It lets browsers keep built files for a year.

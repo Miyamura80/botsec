@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { ContributorList } from "./components/contributor-list";
 import { ArrowOut } from "./components/icons";
 import { JoinButton } from "./components/join-button";
@@ -152,13 +151,6 @@ function Roles() {
 }
 
 export default function App() {
-    // Arriving from another page, the browser looks for the section before it
-    // has rendered.
-    useEffect(() => {
-        const id = window.location.hash.slice(1);
-        if (id) document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
-    }, []);
-
     return (
         <Page>
             <Hero />

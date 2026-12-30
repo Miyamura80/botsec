@@ -15,6 +15,7 @@ function OrgLogos({ orgs }: { orgs: OrgName[] }) {
                     alt={ORGS[org].name}
                     className="size-8 rounded-md border border-line"
                     height={32}
+                    loading="lazy"
                     key={org}
                     src={ORGS[org].src}
                     title={ORGS[org].name}
@@ -76,6 +77,7 @@ export function ContributorList({ people, compact = false }: ContributorListProp
                                     alt=""
                                     className="size-12 shrink-0 rounded-full border border-line object-cover"
                                     height={48}
+                                    loading="lazy"
                                     src={photo}
                                     width={48}
                                 />

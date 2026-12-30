@@ -1,23 +1,18 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import "@fontsource-variable/hanken-grotesk";
-import "@fontsource-variable/newsreader";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import "./index.css";
-import App from "./App.tsx";
-import { ContributorsPage } from "./contributors-page.tsx";
-import { Top10Page } from "./top-10-page.tsx";
+import { pageAt } from "./pages.tsx";
 
 const root = document.getElementById("root");
 if (!root) throw new Error("Missing #root element");
 
-const PAGES: Record<string, typeof App> = {
-    contributors: ContributorsPage,
-    "top-10": Top10Page,
-};
-const Current = PAGES[window.location.pathname.replace(/^\/|(\.html)?\/?$/g, "")] ?? App;
+const Current = pageAt(window.location.pathname);
 
-createRoot(root).render(
-    <StrictMode>
-        <Current />
-    </StrictMode>,
-);
+const loaded = () => {
+    document.documentElement.dataset.loaded = "";
+};
+if (document.readyState === "complete") loaded();
+else window.addEventListener("load", loaded, { once: true });
+
+// The build fills the page in ahead of time; the dev server does not.
+if (root.firstElementChild) hydrateRoot(root, <Current />);
+else createRoot(root).render(<Current />);

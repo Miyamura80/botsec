@@ -69,7 +69,7 @@ Three pieces of work, developed in the open. Each one depends on the last, and w
 
 | Folder | Contents |
 |---|---|
-| [`frontend/`](frontend/README.md) | The botsec.org website: Vite, React and Tailwind, with no backend |
+| [`frontend/`](frontend/README.md) | The botsec.org website: Vite, Preact and Tailwind, with no backend |
 | `docs/` | Documentation site (template content, not yet written) |
 | `src/` | TypeScript tooling and config (template scaffold) |
 

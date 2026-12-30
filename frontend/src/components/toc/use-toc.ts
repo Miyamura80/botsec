@@ -29,12 +29,8 @@ const LOADING_MS = 1000;
 /** `current` is set on other pages, to the section they belong to. */
 export function useToc(current?: string): Toc {
     const here = current === undefined;
-    const [section, setSection] = useState(
-        () =>
-            (here ? sectionOf(window.location.hash) : undefined) ??
-            current ??
-            SECTIONS[0].id,
-    );
+    // Must match the prerendered page, so a #link is only read once mounted.
+    const [section, setSection] = useState(current ?? SECTIONS[0].id);
     // Holds a chosen item through the scroll it starts, even if the page is
     // too short to bring that section up to the reading line.
     const pinned = useRef(0);
