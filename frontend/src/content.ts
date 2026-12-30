@@ -20,6 +20,7 @@ export const NAV = [
     { id: "why", label: "Why" },
     { id: "demos", label: "Demos" },
     { id: "programme", label: "Programme" },
+    { id: "evals", label: "Evals" },
     { id: "scope", label: "Scope" },
     { id: "related", label: "Related work" },
     { id: "contributors", label: "Contributors" },

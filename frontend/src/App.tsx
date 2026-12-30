@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { ContributorList } from "./components/contributor-list";
+import { EvalPreview } from "./components/eval-preview";
 import { ArrowOut } from "./components/icons";
 import { JoinButton } from "./components/join-button";
 import { Page } from "./components/page";
@@ -173,6 +174,14 @@ export default function App() {
                 title="Agree it, test it, publish it"
             >
                 <ProgrammeLoop />
+            </Section>
+            <Section
+                id="evals"
+                intro="When someone else's instruction reaches a robot through what it sees or hears, how often does the AI model steering it obey? We are building the tests to find out. There are no results yet."
+                tab="Evals"
+                title="Robot prompt injection evals"
+            >
+                <EvalPreview />
             </Section>
             <Section
                 id="scope"
