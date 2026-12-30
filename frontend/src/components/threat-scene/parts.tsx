@@ -19,14 +19,19 @@ export function Fade({
     );
 }
 
-/** A quiet link, with a small arrowhead. */
-export function Link({ d, hot = false }: { d: string; hot?: boolean }) {
+/** A quiet link, with a small arrowhead unless `tip` is off. */
+export function Link({
+    d,
+    hot = false,
+    tip = true,
+}: { d: string; hot?: boolean; tip?: boolean }) {
+    const marker = hot ? "url(#tip-hot)" : "url(#tip)";
     return (
         <path
             className="ink-line"
             d={d}
             fill="none"
-            markerEnd={hot ? "url(#tip-hot)" : "url(#tip)"}
+            markerEnd={tip ? marker : undefined}
             stroke={hot ? HOSTILE : CALM}
             strokeWidth={hot ? 1.75 : 1.25}
         />
