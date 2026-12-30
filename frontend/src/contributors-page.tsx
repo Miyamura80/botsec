@@ -6,7 +6,7 @@ import { CONTRIBUTORS, REPO_URL } from "./content";
 export function ContributorsPage() {
     return (
         <Page current="contributors">
-            <div className="px-5 pt-14 sm:px-8 xl:pt-[120px]">
+            <div className="px-5 pt-14 sm:px-8 rail:pt-[120px]">
                 <h1>Contributors</h1>
                 <p className="mt-6 max-w-[64ch] text-muted">
                     The people working on botsec.

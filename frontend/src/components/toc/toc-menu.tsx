@@ -1,14 +1,25 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { JOIN_URL, SECTIONS } from "../../content";
 import { TocLink } from "./toc-link";
 import type { Toc } from "./use-toc";
 
-/** Below the sidebar's width: the current section's name, opening the list. */
+/** Below the rail breakpoint: the current section's name, opening the list. */
 export function TocMenu({ toc }: { toc: Toc }) {
     const panel = useRef<HTMLElement>(null);
     const at = SECTIONS.findIndex(({ id }) => id === toc.section);
+
+    // Hidden by a wider window, an open menu would be back on the way down.
+    useEffect(() => {
+        const close = () => {
+            const menu = panel.current;
+            if (menu?.getClientRects().length === 0) menu.hidePopover();
+        };
+        window.addEventListener("resize", close);
+        return () => window.removeEventListener("resize", close);
+    }, []);
+
     return (
-        <div className="flex items-center gap-6 xl:hidden">
+        <div className="flex items-center gap-6 rail:hidden">
             <a
                 className="hidden min-h-11 items-center text-sm underline decoration-line underline-offset-4 sm:flex"
                 href={JOIN_URL}
@@ -49,7 +60,7 @@ export function TocMenu({ toc }: { toc: Toc }) {
             )}
             <nav
                 aria-label="Contents"
-                className="inset-x-0 top-16 bottom-auto mx-auto w-full max-w-[800px] border-line border-b bg-white px-5 py-3 sm:px-8 xl:hidden"
+                className="inset-x-0 top-16 bottom-auto mx-auto w-full max-w-[800px] border-line border-b bg-white px-5 py-3 sm:px-8 rail:hidden"
                 id="toc-menu"
                 popover="auto"
                 ref={panel}

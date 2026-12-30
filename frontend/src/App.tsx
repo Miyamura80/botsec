@@ -20,7 +20,7 @@ import {
 
 function Hero() {
     return (
-        <section aria-labelledby="home-title" className="pt-14 xl:pt-[120px]" id="home">
+        <section aria-labelledby="home-title" className="pt-14 rail:pt-[120px]" id="home">
             <div className="px-5 sm:px-8">
                 <h1 id="home-title">Open security standards for robots</h1>
                 <p className="mt-6 max-w-[64ch] text-muted">
