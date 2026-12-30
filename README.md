@@ -1,27 +1,98 @@
-# botsec (WIP)
+# <img src="frontend/public/favicon.svg" width="32" align="top" alt=""> botsec (WIP)
 
-Open security standards for robots: a baseline, a testing guide and public scorecards, starting with the AI model layer.
+An open community working out what a secure robot looks like, how to test for it, and how to share the results, for anyone who builds, breaks, buys or regulates robots.
 
-## Layout
+<picture>
+<source media="(max-width: 600px)" srcset="media/hero-phone.png">
+<img src="media/hero.png" alt="Speech in the room, text on a sign, a QR code and the operator all reach a robot dog's camera and microphone. They pass through its AI model, and the untrusted ones, in orange, end up driving some of its twelve motors.">
+</picture>
+
+Anything the robot sees or hears can end up moving it. Orange is untrusted.
+
+**[botsec.org](https://botsec.org)**
+
+## Get involved
+
+The founding group is being put together now. [Open an issue](https://github.com/Miyamura80/botsec/issues/new?template=join.md) and tell us what you would bring, or ask your agent to do it. Issues are public. To join privately, [use the form](https://forms.gle/WhCV6yz7tyAYgKkq9).
+
+| Who | What you bring |
+|---|---|
+| Robot makers | Platforms, and what is practical to ship |
+| AI labs | How the models behind robots behave |
+| Security researchers | Findings, test cases and tools |
+| Insurers and buyers | What you need to see before you trust one |
+| Standards and policy | Where this fits with existing rules |
+
+## Programme
+
+Three pieces of work, developed in the open. Each one depends on the last, and what the scorecards find shapes the next baseline.
+
+<p>
+<img src="media/programme-baseline.png" width="260" alt="First, the baseline: the core requirements a robot should meet.">
+<img src="media/programme-testing-guide.png" width="260" alt="Second, the testing guide: audits anyone can repeat and get the same answer.">
+<img src="media/programme-scorecards.png" width="260" alt="Third, the scorecards: independent results, published with the reasons.">
+</p>
+
+<details>
+<summary>Scope: the six layers of a robot, starting with the AI planner</summary>
+
+<br>
+
+| Layer | Role | What goes in |
+|---|---|---|
+| Cloud and fleet | Remote operations | Cloud services and APIs |
+| Operator apps | Control interfaces | App packages and SDKs |
+| **AI planner (version 1)** | Action proposals | Hosted model API |
+| Onboard runtime | Local services | OS and middleware, compute and connectivity |
+| Firmware and boot | Startup and updates | Boot and controller firmware, device trust |
+| Physical I/O | Sensing and motion | Sensor modules, actuation hardware |
+
+[See the full chart](https://botsec.org/#scope)
+
+</details>
+
+## Limits
+
+| If you want | Today |
+|---|---|
+| The baseline, testing guide or scorecards | Not in this repo yet |
+| The whole robot covered | That is the long-term remit. The first version covers the AI planner |
+| Documentation | `docs/` is still template content |
+| Other work on robot security | botsec is independent of it. See [related work](https://botsec.org/#related) |
+
+## Reference
+
+<details>
+<summary>What is in this repo</summary>
+
+<br>
 
 | Folder | Contents |
-|---------|-------------|
-| `frontend/` | The botsec.org website |
+|---|---|
+| [`frontend/`](frontend/README.md) | The botsec.org website: Vite, React and Tailwind, with no backend |
 | `docs/` | Documentation site (template content, not yet written) |
 | `src/` | TypeScript tooling and config (template scaffold) |
 
-## Run the website
+</details>
 
-```bash
-cd frontend
-bun install
-bun run dev
-```
+<details>
+<summary>Run or edit the website</summary>
 
-## Checks
+<br>
 
-```bash
-make ci
-```
+To edit the site, clone this repo and run these in `frontend/` (needs [Bun](https://bun.sh)). The local copy opens at `http://localhost:5173`. Most lists and links are in `frontend/src/content.ts`.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+| Command | What it does |
+|---|---|
+| `bun install` | Installs dependencies |
+| `bun run dev` | Starts a local server |
+| `bun run build` | Writes the static site to `dist/` |
+| `bun run lint` | Runs the linter |
+
+</details>
+
+## Status
+
+The website is live. The founding group is forming, and the first version is still to be written.
+
+[Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [MIT license](LICENSE)
