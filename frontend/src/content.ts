@@ -143,6 +143,15 @@ export const CONTRIBUTORS: Contributor[] = [
         url: "https://eito.me",
     },
     {
+        name: "Daniel Cuthbert",
+        handle: "dcuthbert",
+        badge: "DC",
+        photo: danielCuthbertPhoto,
+        role: "Founding member of OWASP",
+        detail: "One of the original editors of the OWASP Testing Guide, and a project lead of its Application Security Verification Standard (ASVS)",
+        url: "https://x.com/dcuthbert",
+    },
+    {
         name: "Pliny the Liberator",
         badge: "PL",
         photo: plinyPhoto,
@@ -209,14 +218,5 @@ export const CONTRIBUTORS: Contributor[] = [
         role: "Robot security researcher",
         detail: "Credited in the Black Hat USA 2026 talk",
         url: "https://x.com/Bin4ryDigit",
-    },
-    {
-        name: "Daniel Cuthbert",
-        handle: "dcuthbert",
-        badge: "DC",
-        photo: danielCuthbertPhoto,
-        role: "Founding member of OWASP",
-        detail: "One of the original editors of the OWASP Testing Guide, and a project lead of its Application Security Verification Standard (ASVS)",
-        url: "https://x.com/dcuthbert",
     },
 ];
