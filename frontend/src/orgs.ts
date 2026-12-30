@@ -11,7 +11,7 @@ import thinkAwesome from "./assets/orgs/thinkawesome.webp";
 import wayve from "./assets/orgs/wayve.webp";
 import zenity from "./assets/orgs/zenity.webp";
 
-/** Square marks of the organisations and events contributors are tied to. */
+/** Square marks of the organisations contributors belong to. */
 export const ORGS = {
     blackHat: { name: "Black Hat", src: blackHat },
     bt6: { name: "BT6", src: bt6 },

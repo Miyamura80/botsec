@@ -86,7 +86,7 @@ export function ContributorList({ people, compact = false }: ContributorListProp
                             )
                         }
                         compact={compact}
-                        orgs={talks ? [...(orgs ?? []), "blackHat"] : orgs}
+                        orgs={orgs}
                         url={url}
                     >
                         <span className={url && NAME}>{name}</span>

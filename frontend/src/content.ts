@@ -127,7 +127,7 @@ export interface Contributor {
     /** Square picture shown in the circle in place of the badge. */
     photo?: string;
     role: string;
-    /** Black Hat events where they spoke, which also adds its logo. */
+    /** Where they presented the research. */
     talks?: string[];
     detail?: string;
     /** Logos shown on the contributors page. */
