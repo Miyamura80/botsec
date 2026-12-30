@@ -13,6 +13,21 @@ function readingLine() {
     return height * (0.35 + 0.65 * slide);
 }
 
+/** The heading, paragraph or list item starting nearest the reading line. */
+export function blockAtLine() {
+    const line = readingLine();
+    let nearest: Element | undefined;
+    let gap = Number.POSITIVE_INFINITY;
+    for (const block of document.querySelectorAll("main :is(h1, h2, p, li)")) {
+        const distance = Math.abs(block.getBoundingClientRect().top - line);
+        if (distance < gap) {
+            nearest = block;
+            gap = distance;
+        }
+    }
+    return nearest;
+}
+
 export function sectionInView() {
     const line = readingLine();
     const started = SECTIONS.filter(({ id }) => {

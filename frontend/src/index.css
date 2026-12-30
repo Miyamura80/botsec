@@ -1,6 +1,10 @@
 @import "tailwindcss";
 
 @theme {
+    /* 948px, where the sidebar appears: any narrower and text beside it wraps
+       more than in the full-width column (the stack chart aside). From xl the page list has a column too. */
+    --breakpoint-rail: 59.25rem;
+
     --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
     --font-display: "Newsreader Variable", "Times New Roman", serif;
     --color-ink: #232429;
