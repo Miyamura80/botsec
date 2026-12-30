@@ -18,7 +18,7 @@ function SiteLinks({ here }: { here: string }) {
                     <li className="last:mt-6" key={label}>
                         <a
                             aria-current={href === here ? "page" : undefined}
-                            className="flex w-fit items-center gap-1.5 py-[3px] text-muted transition-colors hover:text-ink motion-reduce:transition-none aria-[current]:text-ink"
+                            className="flex w-fit items-center gap-2 py-[3px] text-muted transition-colors hover:text-ink motion-reduce:transition-none aria-[current]:text-ink"
                             href={href}
                         >
                             {label}
