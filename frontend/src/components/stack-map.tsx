@@ -20,7 +20,7 @@ function PartLogos({ logos }: { logos: LogoName[] }) {
                 const { name, src } = LOGOS[logo];
                 return (
                     <li key={logo}>
-                        <img alt={name} className="h-5 w-auto max-w-7 object-contain" src={src} title={name} />
+                        <img alt={name} className="h-5 w-auto max-w-7 object-contain" loading="lazy" src={src} title={name} />
                     </li>
                 );
             })}

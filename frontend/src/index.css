@@ -1,12 +1,44 @@
 @import "tailwindcss";
 
+/* Cut down to Latin and the weights in use; other weights are not in the files. */
+@font-face {
+    font-family: "Hanken Grotesk";
+    font-weight: 400 500;
+    font-display: swap;
+    src: url("./assets/fonts/hanken-grotesk-400-500.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Newsreader";
+    font-weight: 400;
+    font-display: swap;
+    src: url("./assets/fonts/newsreader-400.woff2") format("woff2");
+}
+
+/* Shown until those arrive, sized to match so the text does not move. */
+@font-face {
+    font-family: "Hanken Grotesk Fallback";
+    src: local("Arial"), local("Liberation Sans");
+    size-adjust: 100.9%;
+    ascent-override: 99.1%;
+    descent-override: 30%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: "Newsreader Fallback";
+    src: local("Times New Roman"), local("Liberation Serif");
+    size-adjust: 105.2%;
+    ascent-override: 69.9%;
+    descent-override: 25.2%;
+    line-gap-override: 0%;
+}
+
 @theme {
     /* 948px, where the sidebar appears: any narrower and text beside it wraps
        more than in the full-width column (the stack chart aside). From xl the page list has a column too. */
     --breakpoint-rail: 59.25rem;
 
-    --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
-    --font-display: "Newsreader Variable", "Times New Roman", serif;
+    --font-sans: "Hanken Grotesk", "Hanken Grotesk Fallback", system-ui, sans-serif;
+    --font-display: "Newsreader", "Newsreader Fallback", "Times New Roman", serif;
     --color-ink: #232429;
     --color-muted: #66676d;
     --color-line: #e5e5e8;
@@ -30,8 +62,11 @@
 }
 
 @layer base {
-    html {
+    /* Set once loaded, so arriving at a #link lands there without a glide. */
+    html[data-loaded] {
         scroll-behavior: smooth;
+    }
+    html {
         scroll-padding-top: 5rem;
     }
     body {
@@ -84,7 +119,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html {
+    html[data-loaded] {
         scroll-behavior: auto;
     }
     .pulse {

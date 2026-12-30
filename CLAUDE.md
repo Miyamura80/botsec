@@ -41,7 +41,7 @@ bun run src/index.ts # Run TypeScript files
 - **src/** - Source code (entrypoint: `src/index.ts`)
 - **tests/** - Test files (bun test)
 - **docs/** - Documentation site (Next.js/Fumadocs, separate dependency tree)
-- **frontend/** - Frontend app (Vite/React, separate dependency tree)
+- **frontend/** - Frontend app (Vite/Preact, separate dependency tree)
 
 ## Code Style
 
