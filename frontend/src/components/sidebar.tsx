@@ -1,5 +1,5 @@
 import { JOIN_URL, REPO_URL } from "../content";
-import { Mark } from "./icons";
+import { GitHubMark, Mark } from "./icons";
 import { TocMenu } from "./toc/toc-menu";
 import type { Toc } from "./toc/use-toc";
 
@@ -10,6 +10,11 @@ const SITE_LINKS = [
     { label: "Join", href: JOIN_URL },
 ];
 
+const LINK = "block py-[3px] text-muted hover:text-ink aria-[current]:text-ink";
+/** GitHub's own dark, and its hover shade. */
+const GITHUB_BUTTON =
+    "my-1.5 flex items-center gap-2 rounded-md bg-[#24292f] px-2.5 py-1 font-medium text-white hover:bg-[#32383f]";
+
 function SiteLinks({ here }: { here: string }) {
     return (
         <nav aria-label="Site" className="mt-6.5">
@@ -18,9 +23,10 @@ function SiteLinks({ here }: { here: string }) {
                     <li className="last:mt-6" key={label}>
                         <a
                             aria-current={href === here ? "page" : undefined}
-                            className="block w-fit py-[3px] text-muted transition-colors hover:text-ink motion-reduce:transition-none aria-[current]:text-ink"
+                            className={`w-fit transition-colors motion-reduce:transition-none ${href === REPO_URL ? GITHUB_BUTTON : LINK}`}
                             href={href}
                         >
+                            {href === REPO_URL && <GitHubMark />}
                             {label}
                         </a>
                     </li>
