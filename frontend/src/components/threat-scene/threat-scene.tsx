@@ -26,7 +26,7 @@ function Choice({
 }
 
 function Readout({ threat }: { threat: Threat }) {
-    const { attack, wrong, defence } = threat;
+    const { attack, wrong, route, defence } = threat;
     return (
         <div
             aria-atomic="true"
@@ -37,6 +37,7 @@ function Readout({ threat }: { threat: Threat }) {
                 <span className="block text-ink">{attack}</span>
                 {wrong}
             </p>
+            <p className="sr-only">{route}</p>
             <p className="min-h-[4.5em] text-pretty text-muted">
                 <span className="block text-ink">Defence</span>
                 {defence}
