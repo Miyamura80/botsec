@@ -1,6 +1,7 @@
 import adrianWoodPhoto from "./assets/people/adrian-wood.webp";
 import adsDawsonPhoto from "./assets/people/ads-dawson.webp";
 import andreasMakrisPhoto from "./assets/people/andreas-makris.webp";
+import danielCuthbertPhoto from "./assets/people/daniel-cuthbert.webp";
 import dustinFarleyPhoto from "./assets/people/dustin-farley.webp";
 import eitoMiyamuraPhoto from "./assets/people/eito-miyamura.webp";
 import mikeTakahashiPhoto from "./assets/people/mike-takahashi.webp";
@@ -208,5 +209,14 @@ export const CONTRIBUTORS: Contributor[] = [
         role: "Robot security researcher",
         detail: "Credited in the Black Hat USA 2026 talk",
         url: "https://x.com/Bin4ryDigit",
+    },
+    {
+        name: "Daniel Cuthbert",
+        handle: "dcuthbert",
+        badge: "DC",
+        photo: danielCuthbertPhoto,
+        role: "Founding member of OWASP",
+        detail: "One of the original editors of the OWASP Testing Guide, and a project lead of its Application Security Verification Standard (ASVS)",
+        url: "https://x.com/dcuthbert",
     },
 ];
