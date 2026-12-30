@@ -15,6 +15,7 @@ import {
     PRIVATE_JOIN_URL,
     RELATED,
     ROLES,
+    SPONSOR_URL,
     VIDEOS,
 } from "./content";
 
@@ -132,6 +133,17 @@ function Roles() {
                     rel="noopener"
                 >
                     use the form
+                </a>
+                .
+            </p>
+            <p className="mt-10 text-muted text-sm">
+                botsec is still an experiment. If you'd like to support it early,{" "}
+                <a
+                    className="underline decoration-line underline-offset-4 hover:text-ink"
+                    href={SPONSOR_URL}
+                    rel="noopener"
+                >
+                    talk to us about sponsoring
                 </a>
                 .
             </p>
