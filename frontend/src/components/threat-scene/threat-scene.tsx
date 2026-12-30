@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { THREATS, type Threat, type ThreatId } from "../../threats";
 import { type PickProps, Tall, Wide } from "./drawings";
 import { Tips } from "./parts";
@@ -45,12 +45,31 @@ function Readout({ threat }: { threat: Threat }) {
     );
 }
 
+function threatInHash() {
+    return THREATS.find(({ id }) => window.location.hash === `#attack-${id}`)?.id;
+}
+
 /** Each choice brings the attacker in, standing where they would need to be. */
 export function ThreatScene() {
-    const [threat, pick] = useState<ThreatId>("model");
+    const [threat, setThreat] = useState<ThreatId>(() => threatInHash() ?? "model");
+    useEffect(() => {
+        const follow = () => setThreat((shown) => threatInHash() ?? shown);
+        window.addEventListener("hashchange", follow);
+        return () => window.removeEventListener("hashchange", follow);
+    }, []);
+    // Keeps the address and the contents in step without moving the page, which
+    // setting the hash directly would do.
+    const pick = (id: ThreatId) => {
+        setThreat(id);
+        window.history.replaceState(null, "", `#attack-${id}`);
+        window.dispatchEvent(new HashChangeEvent("hashchange"));
+    };
     const chosen = THREATS.find(({ id }) => id === threat) ?? THREATS[0];
     return (
-        <figure className="figure">
+        <figure className="figure relative">
+            {THREATS.map(({ id }) => (
+                <span className="absolute top-0" id={`attack-${id}`} key={id} />
+            ))}
             <svg aria-hidden="true" className="absolute size-0">
                 <Tips />
             </svg>

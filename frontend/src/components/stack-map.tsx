@@ -102,7 +102,7 @@ function ColumnTitles({ from, to }: { from: string; to: string }) {
 
 export function StackMap() {
     return (
-        <div>
+        <div className="scroll-mt-40" id="scope-layers">
             <ul className="mb-6 flex gap-5 text-muted text-xs">
                 <li className="flex items-center gap-2">
                     <span className="size-3.5 border border-software-ink bg-software" />
@@ -127,7 +127,7 @@ export function StackMap() {
                 Logos are common examples. They don't imply involvement or endorsement.
             </p>
 
-            <h3 className="mt-12 font-medium">Checks across every layer</h3>
+            <h3 className="mt-12 font-medium" id="scope-checks">Checks across every layer</h3>
             <p className="mt-1 mb-5 text-muted text-sm">
                 Know where each part came from before it ships, and be able to go back.
             </p>

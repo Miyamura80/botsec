@@ -1,15 +1,18 @@
 const STEPS = [
     {
+        id: "baseline",
         name: "Baseline",
         text: "The core requirements a robot should meet.",
         glyph: "M10 6h20v28H10zM14 13h3M20 13h6M14 20h3M20 20h6M14 27h3M20 27h6",
     },
     {
+        id: "testing-guide",
         name: "Testing guide",
         text: "Audits anyone can repeat and get the same answer.",
         glyph: "M16 6h8M18 6v10L9 32q-1 2 1 2h20q2 0 1-2L22 16V6M13 26h14",
     },
     {
+        id: "scorecards",
         name: "Scorecards",
         text: "Independent results, published with the reasons.",
         glyph: "M6 34h28M10 34V22h5v12M18 34V8h5v26M26 34V16h5v18",
@@ -20,8 +23,12 @@ export function ProgrammeLoop() {
     return (
         <div>
             <ol className="grid gap-8 sm:grid-cols-3 sm:gap-0">
-                {STEPS.map(({ name, text, glyph }, i) => (
-                    <li className="flex gap-5 sm:block" key={name}>
+                {STEPS.map(({ id, name, text, glyph }, i) => (
+                    <li
+                        className="flex gap-5 sm:block sm:scroll-mt-40"
+                        id={`programme-${id}`}
+                        key={id}
+                    >
                         <div className="flex items-center">
                             <span className="grid size-16 shrink-0 place-items-center rounded-full border border-[#8b8c92] bg-white">
                                 <svg

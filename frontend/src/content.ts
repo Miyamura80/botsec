@@ -9,21 +9,74 @@ import plinyPhoto from "./assets/people/pliny.webp";
 import seanHopkinsPhoto from "./assets/people/sean-hopkins.webp";
 import lasVegasTalkStill from "./assets/videos/las-vegas-talk.webp";
 import sleeperDemoStill from "./assets/videos/sleeper-demo.webp";
+import { THREATS } from "./threats";
 
 export const REPO_URL = "https://github.com/Miyamura80/botsec";
 export const JOIN_URL = `${REPO_URL}/issues/new?template=join.md`;
 export const PRIVATE_JOIN_URL = "https://forms.gle/WhCV6yz7tyAYgKkq9";
 export const BT6_URL = "https://bt6.gg";
 
-export const NAV = [
-    { id: "home", label: "Home" },
+export interface TocItem {
+    label: string;
+    href: string;
+}
+
+export interface TocSection {
+    id: string;
+    label: string;
+    /** Things inside the section worth jumping to. */
+    items?: TocItem[];
+}
+
+export const SECTIONS: TocSection[] = [
+    {
+        id: "home",
+        label: "Home",
+        items: THREATS.map(({ id, layer }) => ({
+            label: layer,
+            href: `#attack-${id}`,
+        })),
+    },
     { id: "why", label: "Why" },
-    { id: "demos", label: "Demos" },
-    { id: "programme", label: "Programme" },
-    { id: "scope", label: "Scope" },
+    {
+        id: "demos",
+        label: "Demos",
+        items: [
+            { label: "On stage", href: "#demo-LZkdihOzfe4" },
+            { label: "In simulation", href: "#demo-16sEuJv7YjA" },
+        ],
+    },
+    {
+        id: "programme",
+        label: "Programme",
+        items: [
+            { label: "Baseline", href: "#programme-baseline" },
+            { label: "Testing guide", href: "#programme-testing-guide" },
+            { label: "Scorecards", href: "#programme-scorecards" },
+        ],
+    },
+    {
+        id: "scope",
+        label: "Scope",
+        items: [
+            { label: "Layers", href: "#scope-layers" },
+            { label: "Checks", href: "#scope-checks" },
+        ],
+    },
     { id: "related", label: "Related work" },
-    { id: "contributors", label: "Contributors" },
-    { id: "join", label: "Join" },
+    {
+        id: "contributors",
+        label: "Contributors",
+        items: [{ label: "Full list", href: "/contributors" }],
+    },
+    {
+        id: "join",
+        label: "Join",
+        items: [
+            { label: "On GitHub", href: JOIN_URL },
+            { label: "Private form", href: PRIVATE_JOIN_URL },
+        ],
+    },
 ];
 
 /** Only figures shown publicly on stage belong here. */

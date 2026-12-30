@@ -43,6 +43,20 @@
     }
 }
 
+/* ---------- Contents ruler ---------- */
+
+/* Hangs off the column rule: fine marks 8px apart, a long one per section. */
+.ruler {
+    --mark: #c3c4c9;
+    background:
+        linear-gradient(var(--mark) 0 0) right top / 18px 1px no-repeat,
+        repeating-linear-gradient(var(--mark) 0 1px, transparent 1px 8px) right top / 6px
+            100% no-repeat;
+}
+.ruler[data-active] {
+    --mark: var(--color-ink);
+}
+
 /* ---------- Hero figure ---------- */
 
 .figure text {

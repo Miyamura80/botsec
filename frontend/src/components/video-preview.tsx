@@ -11,7 +11,7 @@ function focusPlayer(player: HTMLIFrameElement | null) {
 export function VideoPreview({ id, title, source, length, still, text }: Video) {
     const [playing, setPlaying] = useState(false);
     return (
-        <li>
+        <li className="md:scroll-mt-40" id={`demo-${id}`}>
             {/* YouTube needs a player at least 200px tall; the rest is the border. */}
             <div className="relative aspect-video min-h-[12.75rem] w-full border border-line bg-ink">
                 {playing ? (
