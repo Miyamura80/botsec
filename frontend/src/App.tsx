@@ -7,6 +7,7 @@ import { ProgrammeLoop } from "./components/programme-loop";
 import { Section } from "./components/section";
 import { SignalFigure } from "./components/signal-figure";
 import { StackMap } from "./components/stack-map";
+import { VideoPreview } from "./components/video-preview";
 import {
     BT6_URL,
     CONTRIBUTORS,
@@ -14,7 +15,7 @@ import {
     PRIVATE_JOIN_URL,
     RELATED,
     ROLES,
-    TALK_URL,
+    VIDEOS,
 } from "./content";
 
 function Hero() {
@@ -66,13 +67,19 @@ function Findings() {
                 <a className="text-ink underline decoration-line underline-offset-4" href={BT6_URL}>
                     BT6
                 </a>
-                , presented at Black Hat Europe in December 2026.{" "}
-                <a className="text-ink underline decoration-line underline-offset-4" href={TALK_URL}>
-                    Watch the earlier Las Vegas talk
-                </a>
-                .
+                , presented at Black Hat Europe in December 2026.
             </p>
         </>
+    );
+}
+
+function Demos() {
+    return (
+        <ul className="grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2">
+            {VIDEOS.map((video) => (
+                <VideoPreview key={video.id} {...video} />
+            ))}
+        </ul>
     );
 }
 
@@ -150,6 +157,14 @@ export default function App() {
                 title="Robots are easy to command"
             >
                 <Findings />
+            </Section>
+            <Section
+                id="demos"
+                intro="Two recordings of robots following instructions from the wrong source. One is on real hardware, the other is a simulation."
+                tab="Demos"
+                title="What can go wrong"
+            >
+                <Demos />
             </Section>
             <Section
                 id="programme"
