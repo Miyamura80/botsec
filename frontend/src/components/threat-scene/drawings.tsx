@@ -29,6 +29,27 @@ function routeOf(threat: ThreatId) {
     return { senses, orders, own, drives: orders || own };
 }
 
+/** Instructions coming down from the model. On a network attack they turn at `join`. */
+function Instructions({
+    threat,
+    x,
+    from,
+    join,
+    to,
+}: { threat: ThreatId; x: number; from: number; join: number; to: number }) {
+    const cut = threat === "network";
+    return (
+        <>
+            <Link
+                d={`M${x} ${from}V${cut ? join : to}`}
+                hot={threat === "model"}
+                tip={!cut}
+            />
+            {cut && <Link d={`M${x} ${join}V${to}`} hot />}
+        </>
+    );
+}
+
 /** Mouse and touch shortcut on the drawing. The radio group stays the real control. */
 function Spot({
     id,
@@ -88,7 +109,7 @@ export function Wide({ threat, pick }: PickProps) {
             <path d="M0 400.5H800" stroke="#8b8c92" />
             <Link d="M491 271H617" hot={senses} />
             <Link d="M668 230V110" hot={senses} />
-            <Link d="M684 110V230" hot={orders} />
+            <Instructions from={110} join={168} threat={threat} to={230} x={684} />
             <Link d={drive} hot={drives} />
             <Fade on={orders} to={0.4}>
                 <Cloud scale={1.05} x={592} y={0} />
@@ -173,7 +194,7 @@ export function Tall({ threat, pick }: PickProps) {
             <path d="M0 462.5H360" stroke="#8b8c92" />
             <Link d="M312 325Q320 325 320 316V214" hot={senses} />
             <Link d="M278 138V106" hot={senses} />
-            <Link d="M294 106V138" hot={orders} />
+            <Instructions from={106} join={122} threat={threat} to={138} x={294} />
             <Link d={drive} hot={drives} />
             <Fade on={orders} to={0.4}>
                 <Cloud x={198} y={0} />
