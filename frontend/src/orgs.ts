@@ -1,5 +1,7 @@
 import blackHat from "./assets/orgs/black-hat.webp";
 import bt6 from "./assets/orgs/bt6.webp";
+import bugcrowd from "./assets/orgs/bugcrowd.webp";
+import criticalThinking from "./assets/orgs/critical-thinking.webp";
 import defCon from "./assets/orgs/def-con.webp";
 import dropbox from "./assets/orgs/dropbox.svg";
 import hackerOne from "./assets/orgs/hackerone.svg";
@@ -15,6 +17,8 @@ import zenity from "./assets/orgs/zenity.webp";
 export const ORGS = {
     blackHat: { name: "Black Hat", src: blackHat },
     bt6: { name: "BT6", src: bt6 },
+    bugcrowd: { name: "Bugcrowd", src: bugcrowd },
+    criticalThinking: { name: "Critical Thinking Bug Bounty Podcast", src: criticalThinking },
     defCon: { name: "DEF CON", src: defCon },
     dropbox: { name: "Dropbox", src: dropbox },
     hackerOne: { name: "HackerOne", src: hackerOne },
