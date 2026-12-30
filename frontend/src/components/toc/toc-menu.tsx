@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
-import { JOIN_URL, SECTIONS } from "../../content";
+import { JOIN_URL, SECTIONS, TOP_10_PATH } from "../../content";
+import { Soon } from "../soon";
 import { TocLink } from "./toc-link";
 import type { Toc } from "./use-toc";
 
@@ -86,6 +87,13 @@ export function TocMenu({ toc }: { toc: Toc }) {
                         </li>
                     ))}
                 </ol>
+                <a
+                    aria-current={toc.section === "top-10" ? "page" : undefined}
+                    className="flex min-h-11 items-center border-line border-t text-[15px] -outline-offset-2 aria-[current]:font-medium"
+                    href={TOP_10_PATH}
+                >
+                    botsec Top 10 <Soon />
+                </a>
             </nav>
         </div>
     );

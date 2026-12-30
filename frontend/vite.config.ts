@@ -5,5 +5,5 @@ import tailwindcss from '@tailwindcss/vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  build: { rollupOptions: { input: ['index.html', 'contributors.html'] } },
+  build: { rollupOptions: { input: ['index.html', 'contributors.html', 'top-10.html'] } },
 })
