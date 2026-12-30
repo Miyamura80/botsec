@@ -7,7 +7,7 @@ An open community working out what a secure robot looks like, how to test for it
 <img src="media/hero.png" alt="A stranger speaks to a robot dog and holds up a sign. What the dog senses goes through a controller, on the robot or nearby, to a remote AI model, which returns instructions. The attack's route, in orange, ends at the dog's motors.">
 </picture>
 
-Orange is the attack. On the site you can pick others: nearby radio, the network, the controller and the firmware.
+Orange is the attack. On the site you can pick others: wireless, the network, the controller and the firmware.
 
 **[botsec.org](https://botsec.org)**
 

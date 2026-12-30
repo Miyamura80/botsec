@@ -26,21 +26,20 @@ function Choice({
 }
 
 function Readout({ threat }: { threat: Threat }) {
-    const { layer, wrong, helps } = threat;
+    const { attack, wrong, defence } = threat;
     return (
         <div
             aria-atomic="true"
             aria-live="polite"
             className="mt-6 grid grid-cols-1 gap-x-10 gap-y-4 sm:grid-cols-2"
         >
-            <p className="min-h-[4.5em] text-pretty sm:min-h-[6em] md:min-h-0">
-                <span className="sr-only">{layer}. </span>
-                <span className="block text-muted text-sm">What goes wrong</span>
+            <p className="min-h-[4.5em] text-pretty text-muted">
+                <span className="block text-ink">{attack}</span>
                 {wrong}
             </p>
-            <p className="min-h-[4.5em] text-pretty sm:min-h-[6em] md:min-h-0">
-                <span className="block text-muted text-sm">What helps</span>
-                {helps}
+            <p className="min-h-[4.5em] text-pretty text-muted">
+                <span className="block text-ink">Defence</span>
+                {defence}
             </p>
         </div>
     );
@@ -59,15 +58,10 @@ export function ThreatScene() {
             <Tall pick={pick} threat={threat} />
             <div className="mt-6 px-5 sm:px-8">
                 <fieldset className="grid grid-cols-2 gap-x-4 sm:grid-cols-5 sm:gap-x-3">
-                    <legend className="sr-only">
-                        Who is attacking, and from where
-                    </legend>
-                    {THREATS.map(({ id, who, layer }) => (
+                    <legend className="sr-only">Which layer is attacked</legend>
+                    {THREATS.map(({ id, layer }) => (
                         <Choice id={id} key={id} pick={pick} threat={threat}>
-                            <span className="flex w-full flex-col gap-1 text-sm leading-tight">
-                                <span>{who}</span>
-                                <span className="text-muted">{layer}</span>
-                            </span>
+                            <span className="text-sm leading-tight">{layer}</span>
                         </Choice>
                     ))}
                 </fieldset>
