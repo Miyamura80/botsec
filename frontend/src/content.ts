@@ -1,6 +1,7 @@
 import adrianWoodPhoto from "./assets/people/adrian-wood.webp";
 import adsDawsonPhoto from "./assets/people/ads-dawson.webp";
 import andreasMakrisPhoto from "./assets/people/andreas-makris.webp";
+import brandynMurtaghPhoto from "./assets/people/brandyn-murtagh.webp";
 import danielCuthbertPhoto from "./assets/people/daniel-cuthbert.webp";
 import dustinFarleyPhoto from "./assets/people/dustin-farley.webp";
 import eitoMiyamuraPhoto from "./assets/people/eito-miyamura.webp";
@@ -242,5 +243,15 @@ export const CONTRIBUTORS: Contributor[] = [
         orgs: ["thinkAwesome"],
         detail: "Owner of thinkAwesome. Credited in the Black Hat USA 2026 talk",
         url: "https://x.com/Bin4ryDigit",
+    },
+    {
+        name: "Brandyn Murtagh",
+        handle: "GR3P, Pattern Hunter",
+        badge: "BM",
+        photo: brandynMurtaghPhoto,
+        role: "Co-host, Critical Thinking Bug Bounty Podcast",
+        detail: "Full-time bug bounty hunter with over 300 validated disclosures, and a member of Bugcrowd's Hacker Advisory Board",
+        orgs: ["criticalThinking", "bugcrowd", "hackerOne"],
+        url: "https://www.linkedin.com/in/brandyn-murtagh-9132aa108/",
     },
 ];
