@@ -13,7 +13,7 @@ import zenity from "./assets/orgs/zenity.webp";
 
 /** Square marks of the organisations and events contributors are tied to. */
 export const ORGS = {
-    blackHat: { name: "Black Hat speaker", src: blackHat },
+    blackHat: { name: "Black Hat", src: blackHat },
     bt6: { name: "BT6", src: bt6 },
     defCon: { name: "DEF CON", src: defCon },
     dropbox: { name: "Dropbox", src: dropbox },
