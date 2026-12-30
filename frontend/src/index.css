@@ -46,32 +46,20 @@
 /* ---------- Hero figure ---------- */
 
 .figure text {
-    font-size: 10px;
+    font-size: 13px;
     fill: var(--color-muted);
 }
-.figure .tall text {
-    font-size: 11px;
+.figure text.ink {
+    fill: var(--color-ink);
 }
-
-.hostile,
-.hostile-stop {
+.fade {
     transition: opacity 250ms ease;
-}
-.figure[data-checked="true"] .hostile,
-.figure[data-checked="false"] .hostile-stop {
-    opacity: 0;
-}
-.figure .normal {
-    transition: opacity 250ms ease;
-    opacity: 0;
-}
-.figure[data-checked="true"] .normal {
-    opacity: 1;
+    pointer-events: none;
 }
 
 .pulse {
     offset-rotate: 0deg;
-    animation: travel var(--duration, 5s) linear var(--delay, 0s) infinite;
+    animation: travel 4s linear infinite;
 }
 @keyframes travel {
     from {
@@ -97,7 +85,7 @@
     }
     .pulse {
         animation: none;
-        offset-distance: var(--rest, 50%);
+        offset-distance: 55%;
     }
     .figure * {
         transition: none;

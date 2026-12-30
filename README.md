@@ -4,10 +4,10 @@ An open community working out what a secure robot looks like, how to test for it
 
 <picture>
 <source media="(max-width: 600px)" srcset="media/hero-phone.png">
-<img src="media/hero.png" alt="Speech in the room, text on a sign, a QR code and the operator all reach a robot dog's camera and microphone. They pass through its AI model, and the untrusted ones, in orange, end up driving some of its twelve motors.">
+<img src="media/hero.png" alt="A stranger speaks to a robot dog and holds up a sign. What the dog senses goes through a controller, on the robot or nearby, to a remote AI model, which returns instructions. The attack's route, in orange, ends at the dog's motors.">
 </picture>
 
-Anything the robot sees or hears can end up moving it. Orange is untrusted.
+Orange is the attack. On the site you can pick others: wireless, the network, the controller and the firmware.
 
 **[botsec.org](https://botsec.org)**
 
