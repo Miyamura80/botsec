@@ -101,8 +101,14 @@ function Scrim({ className }: { className: string }) {
     );
 }
 
-export function Sidebar() {
-    const { active, pin } = useActiveSection();
+interface SidebarProps {
+    current?: string;
+}
+
+export function Sidebar({ current }: SidebarProps) {
+    const { active: inView, pin } = useActiveSection();
+    const active = current ?? inView;
+    const home = current ? "/" : "";
     const choose = (event: MouseEvent, id: string) => {
         const opensElsewhere =
             event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
@@ -112,7 +118,7 @@ export function Sidebar() {
         <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-line border-b bg-white px-5 sm:px-8 xl:h-svh xl:flex-col xl:items-stretch xl:border-b-0 xl:bg-transparent xl:px-0 xl:pt-[126px] xl:pb-11">
             <div className="xl:relative">
                 <Scrim className="-top-36 -bottom-14 mask-[linear-gradient(black_calc(100%-40px),transparent)]" />
-                <a className="flex min-h-11 items-center gap-2 font-display text-xl xl:min-h-0 leading-none xl:w-fit" href="#home">
+                <a className="flex min-h-11 items-center gap-2 font-display text-xl xl:min-h-0 leading-none xl:w-fit" href={`${home}#home`}>
                     <Mark />
                     botsec <span className="text-muted">(WIP)</span>
                 </a>
@@ -123,7 +129,7 @@ export function Sidebar() {
                                 <a
                                     aria-current={active === id ? "location" : undefined}
                                     className="block w-fit py-[3px] text-muted transition-colors motion-reduce:transition-none hover:text-ink aria-[current]:text-ink"
-                                    href={`#${id}`}
+                                    href={`${home}#${id}`}
                                     onClick={(event) => choose(event, id)}
                                 >
                                     {label}

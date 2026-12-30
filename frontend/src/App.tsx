@@ -1,30 +1,21 @@
+import { useEffect } from "react";
+import { ContributorList } from "./components/contributor-list";
 import { ArrowOut } from "./components/icons";
+import { JoinButton } from "./components/join-button";
+import { Page } from "./components/page";
 import { ProgrammeLoop } from "./components/programme-loop";
 import { Section } from "./components/section";
-import { Sidebar } from "./components/sidebar";
 import { SignalFigure } from "./components/signal-figure";
 import { StackMap } from "./components/stack-map";
 import {
     BT6_URL,
+    CONTRIBUTORS,
     FINDINGS,
-    JOIN_URL,
     PRIVATE_JOIN_URL,
     RELATED,
     ROLES,
     TALK_URL,
 } from "./content";
-
-function JoinButton() {
-    return (
-        <a
-            className="inline-flex min-h-11 items-center rounded-md bg-ink px-4 text-sm text-white transition-colors hover:bg-black"
-            href={JOIN_URL}
-            rel="noopener"
-        >
-            Get involved
-        </a>
-    );
-}
 
 function Hero() {
     return (
@@ -142,62 +133,72 @@ function Roles() {
 }
 
 export default function App() {
+    // Arriving from another page, the browser looks for the section before it
+    // has rendered.
+    useEffect(() => {
+        const id = window.location.hash.slice(1);
+        if (id) document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+    }, []);
+
     return (
-        <div className="overflow-x-clip">
-            <div className="mx-auto max-w-[800px] xl:grid xl:max-w-[1208px] xl:grid-cols-[196px_800px_1fr]">
-                <Sidebar />
-                <main className="border-line pb-32 xl:border-x">
-                    <Hero />
-                    <Section
-                        id="why"
-                        intro="Robot safety has long meant guards, speed limits and stop buttons. Those protect people from a robot that fails. They say less about one that is following somebody else's instructions."
-                        tab="Why"
-                        title="Robots are easy to command"
+        <Page>
+            <Hero />
+            <Section
+                id="why"
+                intro="Robot safety has long meant guards, speed limits and stop buttons. Those protect people from a robot that fails. They say less about one that is following somebody else's instructions."
+                tab="Why"
+                title="Robots are easy to command"
+            >
+                <Findings />
+            </Section>
+            <Section
+                id="programme"
+                intro="Three pieces of work, developed in the open. Each one depends on the last."
+                tab="Programme"
+                title="Agree it, test it, publish it"
+            >
+                <ProgrammeLoop />
+            </Section>
+            <Section
+                id="scope"
+                intro="A robot is a stack of software and hardware from many suppliers, and the long-term remit is all of it. The first version covers the AI planner. Foundation model companies are moving into robotics, so a handful of models could end up steering many different robots."
+                tab="Scope"
+                title="The full stack, starting with the model"
+            >
+                <StackMap />
+            </Section>
+            <Section
+                id="related"
+                intro="Others are working on parts of this problem. botsec is independent of these projects, and they are worth your time."
+                tab="Related work"
+                title="Already under way"
+            >
+                <Related />
+            </Section>
+            <Section
+                id="contributors"
+                intro="botsec is just getting started. These are the first to put work in."
+                tab="Contributors"
+                title="Who is building it"
+            >
+                <ContributorList people={CONTRIBUTORS} />
+                <p className="mt-6 text-sm">
+                    <a
+                        className="underline decoration-line underline-offset-4"
+                        href="/contributors"
                     >
-                        <Findings />
-                    </Section>
-                    <Section
-                        id="programme"
-                        intro="Three pieces of work, developed in the open. Each one depends on the last."
-                        tab="Programme"
-                        title="Agree it, test it, publish it"
-                    >
-                        <ProgrammeLoop />
-                    </Section>
-                    <Section
-                        id="scope"
-                        intro="A robot is a stack of software and hardware from many suppliers, and the long-term remit is all of it. The first version covers the AI planner. Foundation model companies are moving into robotics, so a handful of models could end up steering many different robots."
-                        tab="Scope"
-                        title="The full stack, starting with the model"
-                    >
-                        <StackMap />
-                    </Section>
-                    <Section
-                        id="related"
-                        intro="Others are working on parts of this problem. botsec is independent of these projects, and they are worth your time."
-                        tab="Related work"
-                        title="Already under way"
-                    >
-                        <Related />
-                    </Section>
-                    <Section
-                        id="join"
-                        intro="The founding group is being put together now. If you build, break, buy or regulate robots, tell us what you would bring."
-                        tab="Join"
-                        title="Help write the first version"
-                    >
-                        <Roles />
-                    </Section>
-                </main>
-            </div>
-            <footer className="border-line border-t bg-wash">
-                <div className="mx-auto flex max-w-[800px] items-center justify-between gap-4 px-5 py-10 text-muted text-sm sm:px-8 xl:max-w-[1208px] xl:px-0">
-                    <span>botsec, security for physical AI</span>
-                    <a className="-my-3 flex min-h-11 items-center hover:text-ink" href="#home">
-                        Back to top
+                        See what each has done
                     </a>
-                </div>
-            </footer>
-        </div>
+                </p>
+            </Section>
+            <Section
+                id="join"
+                intro="The founding group is being put together now. If you build, break, buy or regulate robots, tell us what you would bring."
+                tab="Join"
+                title="Help write the first version"
+            >
+                <Roles />
+            </Section>
+        </Page>
     );
 }

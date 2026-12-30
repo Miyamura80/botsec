@@ -1,5 +1,5 @@
-export const JOIN_URL =
-    "https://github.com/Miyamura80/botsec/issues/new?template=join.md";
+export const REPO_URL = "https://github.com/Miyamura80/botsec";
+export const JOIN_URL = `${REPO_URL}/issues/new?template=join.md`;
 export const PRIVATE_JOIN_URL = "https://forms.gle/WhCV6yz7tyAYgKkq9";
 export const TALK_URL = "https://www.youtube.com/watch?v=LZkdihOzfe4";
 export const BT6_URL = "https://bt6.gg";
@@ -10,6 +10,7 @@ export const NAV = [
     { id: "programme", label: "Programme" },
     { id: "scope", label: "Scope" },
     { id: "related", label: "Related work" },
+    { id: "contributors", label: "Contributors" },
     { id: "join", label: "Join" },
 ];
 
@@ -69,4 +70,31 @@ export const ROLES = [
     { who: "Security researchers", brings: "Findings, test cases and tools" },
     { who: "Insurers and buyers", brings: "What you need to see before you trust one" },
     { who: "Standards and policy", brings: "Where this fits with existing rules" },
+];
+
+export interface Contributor {
+    name: string;
+    /** Up to three characters, shown in the circle. */
+    badge: string;
+    role: string;
+    detail: string;
+    url: string;
+}
+
+/** Only list people who have agreed to be named here. */
+export const CONTRIBUTORS: Contributor[] = [
+    {
+        name: "Eito Miyamura",
+        badge: "EM",
+        role: "Leading botsec",
+        detail: "Presented the research at Black Hat Europe with BT6, and builds this site.",
+        url: "https://eito.me",
+    },
+    {
+        name: "BT6",
+        badge: "BT6",
+        role: "Independent frontier AI red team",
+        detail: "Its research into hijacking robots through their cameras and microphones is where botsec began.",
+        url: BT6_URL,
+    },
 ];
