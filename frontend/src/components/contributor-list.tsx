@@ -40,13 +40,23 @@ export function ContributorList({ people, compact = false }: ContributorListProp
     const item = compact ? "" : "border-line border-b";
     return (
         <ul className={compact ? "grid gap-x-6 gap-y-8 sm:grid-cols-3" : "border-line border-t"}>
-            {people.map(({ name, handle, badge, role, talks, detail, url }) => (
+            {people.map(({ name, handle, badge, photo, role, talks, detail, url }) => (
                 <li className={item} key={name}>
                     <Entry
                         badge={
-                            <span aria-hidden="true" className={BADGE}>
-                                {badge}
-                            </span>
+                            photo ? (
+                                <img
+                                    alt=""
+                                    className="size-12 shrink-0 rounded-full border border-line object-cover"
+                                    height={48}
+                                    src={photo}
+                                    width={48}
+                                />
+                            ) : (
+                                <span aria-hidden="true" className={BADGE}>
+                                    {badge}
+                                </span>
+                            )
                         }
                         compact={compact}
                         url={url}

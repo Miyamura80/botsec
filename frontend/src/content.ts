@@ -1,3 +1,14 @@
+import adrianWoodPhoto from "./assets/people/adrian-wood.webp";
+import adsDawsonPhoto from "./assets/people/ads-dawson.webp";
+import andreasMakrisPhoto from "./assets/people/andreas-makris.webp";
+import bt6Photo from "./assets/people/bt6.webp";
+import dustinFarleyPhoto from "./assets/people/dustin-farley.webp";
+import eitoMiyamuraPhoto from "./assets/people/eito-miyamura.webp";
+import mikeTakahashiPhoto from "./assets/people/mike-takahashi.webp";
+import philipDurseyPhoto from "./assets/people/philip-dursey.webp";
+import plinyPhoto from "./assets/people/pliny.webp";
+import seanHopkinsPhoto from "./assets/people/sean-hopkins.webp";
+
 export const REPO_URL = "https://github.com/Miyamura80/botsec";
 export const JOIN_URL = `${REPO_URL}/issues/new?template=join.md`;
 export const PRIVATE_JOIN_URL = "https://forms.gle/WhCV6yz7tyAYgKkq9";
@@ -80,6 +91,8 @@ export interface Contributor {
     handle?: string;
     /** Up to three characters, shown in the circle. */
     badge: string;
+    /** Square picture shown in the circle in place of the badge. */
+    photo?: string;
     role: string;
     /** Where they presented the research. */
     talks?: string[];
@@ -92,6 +105,7 @@ export const CONTRIBUTORS: Contributor[] = [
     {
         name: "Eito Miyamura",
         badge: "EM",
+        photo: eitoMiyamuraPhoto,
         role: "Leading botsec",
         talks: [EUROPE],
         url: "https://eito.me",
@@ -99,6 +113,7 @@ export const CONTRIBUTORS: Contributor[] = [
     {
         name: "Pliny the Liberator",
         badge: "PL",
+        photo: plinyPhoto,
         role: "Directs frontier-model research, BT6",
         talks: [VEGAS, EUROPE],
         url: "https://x.com/elder_plinius",
@@ -107,6 +122,7 @@ export const CONTRIBUTORS: Contributor[] = [
         name: "Philip Dursey",
         handle: "injx",
         badge: "PD",
+        photo: philipDurseyPhoto,
         role: "Managing Director, BT6",
         talks: [VEGAS],
     },
@@ -114,13 +130,16 @@ export const CONTRIBUTORS: Contributor[] = [
         name: "Adrian Wood",
         handle: "threlfall",
         badge: "AW",
+        photo: adrianWoodPhoto,
         role: "Frontier AI red team operator, BT6",
         talks: [VEGAS, EUROPE],
+        url: "https://x.com/whitehacksec",
     },
     {
         name: "Ads Dawson",
         handle: "0xmoose",
         badge: "AD",
+        photo: adsDawsonPhoto,
         role: "Senior frontier AI red team operator, BT6",
         talks: [VEGAS],
     },
@@ -128,6 +147,7 @@ export const CONTRIBUTORS: Contributor[] = [
         name: "Dustin Farley",
         handle: "ph1r3574r73r",
         badge: "DF",
+        photo: dustinFarleyPhoto,
         role: "Frontier AI red team operator, BT6",
         talks: [VEGAS],
     },
@@ -135,12 +155,33 @@ export const CONTRIBUTORS: Contributor[] = [
         name: "Sean Hopkins",
         handle: "seahop",
         badge: "SH",
+        photo: seanHopkinsPhoto,
         role: "Frontier AI red team operator, BT6",
         talks: [VEGAS, EUROPE],
+        url: "https://www.linkedin.com/in/sean-hopkins",
+    },
+    {
+        name: "Mike Takahashi",
+        handle: "TakSec",
+        badge: "MT",
+        photo: mikeTakahashiPhoto,
+        role: "AI red team researcher, Zenity and BT6",
+        detail: "Credited in the Black Hat USA 2026 talk",
+        url: "https://x.com/TakSec",
+    },
+    {
+        name: "Andreas Makris",
+        handle: "Bin4ry",
+        badge: "AM",
+        photo: andreasMakrisPhoto,
+        role: "Robot security researcher",
+        detail: "Credited in the Black Hat USA 2026 talk",
+        url: "https://x.com/Bin4ryDigit",
     },
     {
         name: "BT6",
         badge: "BT6",
+        photo: bt6Photo,
         role: "Independent frontier AI red team",
         detail: "Its research into hijacking robots through their cameras and microphones is where botsec began.",
         url: BT6_URL,
