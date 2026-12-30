@@ -68,7 +68,9 @@ export function ContributorList({ people, compact = false }: ContributorListProp
                         <span className="block text-muted text-sm">{role}</span>
                         {!compact && (talks || detail) && (
                             <span className="mt-1 block max-w-[60ch] text-muted text-sm">
-                                {detail ?? `Spoke at ${talks?.join(" and ")}`}
+                                {[detail, talks && `Spoke at ${talks.join(" and ")}`]
+                                    .filter(Boolean)
+                                    .join(". ")}
                             </span>
                         )}
                     </Entry>
