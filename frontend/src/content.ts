@@ -8,7 +8,6 @@ import eitoMiyamuraPhoto from "./assets/people/eito-miyamura.webp";
 import mikeTakahashiPhoto from "./assets/people/mike-takahashi.webp";
 import philipDurseyPhoto from "./assets/people/philip-dursey.webp";
 import plinyPhoto from "./assets/people/pliny.webp";
-import seanHopkinsPhoto from "./assets/people/sean-hopkins.webp";
 import lasVegasTalkStill from "./assets/videos/las-vegas-talk.webp";
 import sleeperDemoStill from "./assets/videos/sleeper-demo.webp";
 import type { OrgName } from "./orgs";
@@ -212,17 +211,6 @@ export const CONTRIBUTORS: Contributor[] = [
         orgs: ["lakera"],
         talks: [VEGAS],
         url: "https://x.com/ph1r3574r73r",
-    },
-    {
-        name: "Sean Hopkins",
-        handle: "SEAHOP, The Black Badge",
-        badge: "SH",
-        photo: seanHopkinsPhoto,
-        role: "DEF CON Black Badge winner",
-        detail: "Red team lead",
-        orgs: ["defCon"],
-        talks: [VEGAS, EUROPE],
-        url: "https://www.linkedin.com/in/sean-hopkins",
     },
     {
         name: "Mike Takahashi",
