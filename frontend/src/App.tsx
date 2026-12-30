@@ -5,8 +5,8 @@ import { JoinButton } from "./components/join-button";
 import { Page } from "./components/page";
 import { ProgrammeLoop } from "./components/programme-loop";
 import { Section } from "./components/section";
-import { SignalFigure } from "./components/signal-figure";
 import { StackMap } from "./components/stack-map";
+import { ThreatScene } from "./components/threat-scene/threat-scene";
 import { VideoPreview } from "./components/video-preview";
 import {
     BT6_URL,
@@ -37,7 +37,7 @@ function Hero() {
                 </div>
             </div>
             <div className="mt-12 sm:mt-16">
-                <SignalFigure />
+                <ThreatScene />
             </div>
         </section>
     );
