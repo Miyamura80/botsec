@@ -181,8 +181,8 @@ export default function App() {
                 tab="Contributors"
                 title="Who is building it"
             >
-                <ContributorList people={CONTRIBUTORS} />
-                <p className="mt-6 text-sm">
+                <ContributorList compact people={CONTRIBUTORS} />
+                <p className="mt-10 text-sm">
                     <a
                         className="underline decoration-line underline-offset-4"
                         href="/contributors"

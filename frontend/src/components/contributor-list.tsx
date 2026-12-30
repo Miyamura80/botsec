@@ -1,52 +1,84 @@
+import type { ReactNode } from "react";
 import { type Contributor, JOIN_URL } from "../content";
 import { ArrowOut } from "./icons";
 
-const ROW = "group flex items-center gap-4 py-4";
 const NAME = "decoration-line underline-offset-4 group-hover:underline";
 const BADGE =
-    "flex size-12 shrink-0 items-center justify-center rounded-full border font-display";
+    "flex size-12 shrink-0 items-center justify-center rounded-full border border-[#8b8c92] font-display";
+
+interface EntryProps {
+    badge: ReactNode;
+    url?: string;
+    compact: boolean;
+    children: ReactNode;
+}
+
+function Entry({ badge, url, compact, children }: EntryProps) {
+    const layout = `flex gap-4 ${compact ? "items-start" : "items-center py-4"}`;
+    const body = (
+        <>
+            {badge}
+            <span className="min-w-0 flex-1">{children}</span>
+        </>
+    );
+    if (!url) return <div className={layout}>{body}</div>;
+    return (
+        <a className={`group ${layout}`} href={url} rel="noopener">
+            {body}
+            {!compact && <ArrowOut />}
+        </a>
+    );
+}
 
 interface ContributorListProps {
     people: Contributor[];
-    /** Adds what each contributor has done under their role. */
-    detailed?: boolean;
+    /** Short tiles for the home page, without what each person has done. */
+    compact?: boolean;
 }
 
-export function ContributorList({ people, detailed }: ContributorListProps) {
+export function ContributorList({ people, compact = false }: ContributorListProps) {
+    const item = compact ? "" : "border-line border-b";
     return (
-        <ul className="border-line border-t">
-            {people.map(({ name, badge, role, detail, url }) => (
-                <li className="border-line border-b" key={name}>
-                    <a className={ROW} href={url} rel="noopener">
-                        <span aria-hidden="true" className={`${BADGE} border-[#8b8c92]`}>
-                            {badge}
-                        </span>
-                        <span className="flex-1">
-                            <span className={NAME}>{name}</span>
-                            <span className="block text-muted text-sm">{role}</span>
-                            {detailed && (
-                                <span className="mt-2 block max-w-[56ch] text-muted text-sm">
-                                    {detail}
-                                </span>
-                            )}
-                        </span>
-                        <ArrowOut />
-                    </a>
+        <ul className={compact ? "grid gap-x-6 gap-y-8 sm:grid-cols-3" : "border-line border-t"}>
+            {people.map(({ name, handle, badge, role, talks, detail, url }) => (
+                <li className={item} key={name}>
+                    <Entry
+                        badge={
+                            <span aria-hidden="true" className={BADGE}>
+                                {badge}
+                            </span>
+                        }
+                        compact={compact}
+                        url={url}
+                    >
+                        <span className={url && NAME}>{name}</span>
+                        {!compact && handle && (
+                            <span className="ml-2 text-muted text-sm">{handle}</span>
+                        )}
+                        <span className="block text-muted text-sm">{role}</span>
+                        {!compact && (talks || detail) && (
+                            <span className="mt-1 block max-w-[60ch] text-muted text-sm">
+                                {detail ?? `Spoke at ${talks?.join(" and ")}`}
+                            </span>
+                        )}
+                    </Entry>
                 </li>
             ))}
-            <li className="border-line border-b">
-                <a className={ROW} href={JOIN_URL} rel="noopener">
-                    <span aria-hidden="true" className={`${BADGE} border-[#8b8c92] border-dashed text-muted text-xl`}>
-                        +
-                    </span>
-                    <span className="flex-1">
-                        <span className={NAME}>You?</span>
-                        <span className="block text-muted text-sm">
-                            The founding group is still forming
+            <li className={item}>
+                <Entry
+                    badge={
+                        <span aria-hidden="true" className={`${BADGE} border-dashed text-muted text-xl`}>
+                            +
                         </span>
+                    }
+                    compact={compact}
+                    url={JOIN_URL}
+                >
+                    <span className={NAME}>You?</span>
+                    <span className="block text-muted text-sm">
+                        The founding group is still forming
                     </span>
-                    <ArrowOut />
-                </a>
+                </Entry>
             </li>
         </ul>
     );

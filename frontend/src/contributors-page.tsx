@@ -12,7 +12,7 @@ export function ContributorsPage() {
                     The people and teams working on botsec.
                 </p>
                 <div className="mt-10">
-                    <ContributorList detailed people={CONTRIBUTORS} />
+                    <ContributorList people={CONTRIBUTORS} />
                 </div>
                 <div className="mt-8">
                     <JoinButton />

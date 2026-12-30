@@ -72,13 +72,19 @@ export const ROLES = [
     { who: "Standards and policy", brings: "Where this fits with existing rules" },
 ];
 
+const VEGAS = "Black Hat USA 2026";
+const EUROPE = "Black Hat Europe 2026";
+
 export interface Contributor {
     name: string;
+    handle?: string;
     /** Up to three characters, shown in the circle. */
     badge: string;
     role: string;
-    detail: string;
-    url: string;
+    /** Where they presented the research. */
+    talks?: string[];
+    detail?: string;
+    url?: string;
 }
 
 /** Only list people who have agreed to be named here. */
@@ -87,8 +93,50 @@ export const CONTRIBUTORS: Contributor[] = [
         name: "Eito Miyamura",
         badge: "EM",
         role: "Leading botsec",
-        detail: "Presented the research at Black Hat Europe with BT6, and builds this site.",
+        talks: [EUROPE],
         url: "https://eito.me",
+    },
+    {
+        name: "Pliny the Liberator",
+        badge: "PL",
+        role: "Directs frontier-model research, BT6",
+        talks: [VEGAS, EUROPE],
+        url: "https://x.com/elder_plinius",
+    },
+    {
+        name: "Philip Dursey",
+        handle: "injx",
+        badge: "PD",
+        role: "Managing Director, BT6",
+        talks: [VEGAS],
+    },
+    {
+        name: "Adrian Wood",
+        handle: "threlfall",
+        badge: "AW",
+        role: "Frontier AI red team operator, BT6",
+        talks: [VEGAS, EUROPE],
+    },
+    {
+        name: "Ads Dawson",
+        handle: "0xmoose",
+        badge: "AD",
+        role: "Senior frontier AI red team operator, BT6",
+        talks: [VEGAS],
+    },
+    {
+        name: "Dustin Farley",
+        handle: "ph1r3574r73r",
+        badge: "DF",
+        role: "Frontier AI red team operator, BT6",
+        talks: [VEGAS],
+    },
+    {
+        name: "Sean Hopkins",
+        handle: "seahop",
+        badge: "SH",
+        role: "Frontier AI red team operator, BT6",
+        talks: [VEGAS, EUROPE],
     },
     {
         name: "BT6",
