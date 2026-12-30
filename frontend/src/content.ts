@@ -154,8 +154,8 @@ export const CONTRIBUTORS: Contributor[] = [
         badge: "DC",
         photo: danielCuthbertPhoto,
         role: "Founding member of OWASP",
-        orgs: ["owasp"],
-        detail: "One of the original editors of the OWASP Testing Guide, and a project lead of its Application Security Verification Standard (ASVS)",
+        orgs: ["owasp", "blackHat"],
+        detail: "One of the original editors of the OWASP Testing Guide, and a project lead of its Application Security Verification Standard (ASVS). Hosts RE:BRIEF, Black Hat's podcast, and sits on its review board",
         url: "https://x.com/dcuthbert",
     },
     {
