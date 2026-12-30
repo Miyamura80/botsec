@@ -10,13 +10,14 @@ import plinyPhoto from "./assets/people/pliny.webp";
 import seanHopkinsPhoto from "./assets/people/sean-hopkins.webp";
 import lasVegasTalkStill from "./assets/videos/las-vegas-talk.webp";
 import sleeperDemoStill from "./assets/videos/sleeper-demo.webp";
+import type { OrgName } from "./orgs";
 
 export const REPO_URL = "https://github.com/Miyamura80/botsec";
 export const JOIN_URL = `${REPO_URL}/issues/new?template=join.md`;
 export const PRIVATE_JOIN_URL = "https://forms.gle/WhCV6yz7tyAYgKkq9";
 export const BT6_URL = "https://bt6.gg";
 
-export const NAV = [
+export const SECTIONS = [
     { id: "home", label: "Home" },
     { id: "why", label: "Why" },
     { id: "demos", label: "Demos" },
@@ -129,6 +130,8 @@ export interface Contributor {
     /** Where they presented the research. */
     talks?: string[];
     detail?: string;
+    /** Logos shown on the contributors page. */
+    orgs?: OrgName[];
     url?: string;
 }
 
@@ -136,9 +139,12 @@ export interface Contributor {
 export const CONTRIBUTORS: Contributor[] = [
     {
         name: "Eito Miyamura",
+        handle: "EIMI, Latentspace Gaslighter",
         badge: "EM",
         photo: eitoMiyamuraPhoto,
         role: "Leading botsec",
+        detail: "Computer science at Oxford, previously at Wayve. Built OpenEdison, which controls what AI agents can access",
+        orgs: ["oxford", "wayve"],
         talks: [EUROPE],
         url: "https://eito.me",
     },
@@ -148,66 +154,83 @@ export const CONTRIBUTORS: Contributor[] = [
         badge: "DC",
         photo: danielCuthbertPhoto,
         role: "Founding member of OWASP",
+        orgs: ["owasp"],
         detail: "One of the original editors of the OWASP Testing Guide, and a project lead of its Application Security Verification Standard (ASVS)",
         url: "https://x.com/dcuthbert",
     },
     {
         name: "Pliny the Liberator",
+        handle: "Steward & Strike Lead",
         badge: "PL",
         photo: plinyPhoto,
         role: "Directs frontier-model research, BT6",
+        detail: "Named to TIME's 100 most influential people in AI, 2025",
+        orgs: ["bt6"],
         talks: [VEGAS, EUROPE],
         url: "https://x.com/elder_plinius",
     },
     {
         name: "Philip Dursey",
-        handle: "injx",
+        handle: "INJX",
         badge: "PD",
         photo: philipDurseyPhoto,
         role: "Managing Director, BT6",
+        detail: "Author of Red Teaming AI, from No Starch Press",
+        orgs: ["bt6"],
         talks: [VEGAS],
+        url: "https://phildursey.com",
     },
     {
         name: "Adrian Wood",
-        handle: "threlfall",
+        handle: "THRELFALL, Exploit Archangel",
         badge: "AW",
         photo: adrianWoodPhoto,
-        role: "Frontier AI red team operator, BT6",
+        role: "Maintains the OffSec ML Playbook",
+        detail: "Develops StealthBench, an adversarial benchmark",
+        orgs: ["dropbox"],
         talks: [VEGAS, EUROPE],
         url: "https://x.com/whitehacksec",
     },
     {
         name: "Ads Dawson",
-        handle: "0xmoose",
+        handle: "0xMOOSE, ZeroDay Mind",
         badge: "AD",
         photo: adsDawsonPhoto,
-        role: "Senior frontier AI red team operator, BT6",
+        role: "#1 on HackerOne's US leaderboard",
+        detail: "Ranked by reputation, October 2026. Technical lead for the OWASP GenAI Security Project, and co-author of AIRTBench",
+        orgs: ["hackerOne", "owasp", "remoteThreat"],
         talks: [VEGAS],
+        url: "https://ganggreentempertatum.github.io/speaking/",
     },
     {
         name: "Dustin Farley",
-        handle: "ph1r3574r73r",
+        handle: "PH1R3574R73R, Guardrail Drifter",
         badge: "DF",
         photo: dustinFarleyPhoto,
-        role: "Frontier AI red team operator, BT6",
+        role: "Senior AI security engineer, Lakera",
+        orgs: ["lakera"],
         talks: [VEGAS],
+        url: "https://x.com/ph1r3574r73r",
     },
     {
         name: "Sean Hopkins",
-        handle: "seahop",
+        handle: "SEAHOP, The Black Badge",
         badge: "SH",
         photo: seanHopkinsPhoto,
-        role: "Frontier AI red team operator, BT6",
+        role: "DEF CON Black Badge winner",
+        detail: "Red team lead",
+        orgs: ["defCon"],
         talks: [VEGAS, EUROPE],
         url: "https://www.linkedin.com/in/sean-hopkins",
     },
     {
         name: "Mike Takahashi",
-        handle: "TakSec",
+        handle: "TAKSEC, Guardrail Manipulator",
         badge: "MT",
         photo: mikeTakahashiPhoto,
-        role: "AI red team researcher, Zenity and BT6",
-        detail: "Credited in the Black Hat USA 2026 talk",
+        role: "AI red team researcher, Zenity",
+        detail: "Showed with Ads Dawson how a customer message could make an AI assistant leak data. Credited in the Black Hat USA 2026 talk",
+        orgs: ["zenity"],
         url: "https://x.com/TakSec",
     },
     {
@@ -216,7 +239,8 @@ export const CONTRIBUTORS: Contributor[] = [
         badge: "AM",
         photo: andreasMakrisPhoto,
         role: "Robot security researcher",
-        detail: "Credited in the Black Hat USA 2026 talk",
+        orgs: ["thinkAwesome"],
+        detail: "Owner of thinkAwesome. Credited in the Black Hat USA 2026 talk",
         url: "https://x.com/Bin4ryDigit",
     },
 ];
