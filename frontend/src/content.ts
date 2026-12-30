@@ -14,6 +14,7 @@ import type { OrgName } from "./orgs";
 
 export const REPO_URL = "https://github.com/Miyamura80/botsec";
 export const JOIN_URL = `${REPO_URL}/issues/new?template=join.md`;
+export const SPONSOR_URL = `${REPO_URL}/issues/new?template=sponsor.md`;
 export const PRIVATE_JOIN_URL = "https://forms.gle/WhCV6yz7tyAYgKkq9";
 export const BT6_URL = "https://bt6.gg";
 
