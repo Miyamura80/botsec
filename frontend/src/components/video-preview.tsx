@@ -12,7 +12,8 @@ export function VideoPreview({ id, title, source, length, still, text }: Video) 
     const [playing, setPlaying] = useState(false);
     return (
         <li>
-            <div className="relative aspect-video border border-line bg-ink">
+            {/* YouTube needs a player at least 200px tall; the rest is the border. */}
+            <div className="relative aspect-video min-h-[12.75rem] w-full border border-line bg-ink">
                 {playing ? (
                     <iframe
                         allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
