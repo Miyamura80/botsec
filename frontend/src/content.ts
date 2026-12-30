@@ -7,16 +7,18 @@ import mikeTakahashiPhoto from "./assets/people/mike-takahashi.webp";
 import philipDurseyPhoto from "./assets/people/philip-dursey.webp";
 import plinyPhoto from "./assets/people/pliny.webp";
 import seanHopkinsPhoto from "./assets/people/sean-hopkins.webp";
+import lasVegasTalkStill from "./assets/videos/las-vegas-talk.webp";
+import sleeperDemoStill from "./assets/videos/sleeper-demo.webp";
 
 export const REPO_URL = "https://github.com/Miyamura80/botsec";
 export const JOIN_URL = `${REPO_URL}/issues/new?template=join.md`;
 export const PRIVATE_JOIN_URL = "https://forms.gle/WhCV6yz7tyAYgKkq9";
-export const TALK_URL = "https://www.youtube.com/watch?v=LZkdihOzfe4";
 export const BT6_URL = "https://bt6.gg";
 
 export const NAV = [
     { id: "home", label: "Home" },
     { id: "why", label: "Why" },
+    { id: "demos", label: "Demos" },
     { id: "programme", label: "Programme" },
     { id: "scope", label: "Scope" },
     { id: "related", label: "Related work" },
@@ -43,6 +45,36 @@ export const FINDINGS = [
         exposed: 8,
         total: 20,
         text: "cloud vendors have two-way control of connected devices",
+    },
+];
+
+export interface Video {
+    /** YouTube video id. */
+    id: string;
+    title: string;
+    source: string;
+    length: string;
+    still: string;
+    text: string;
+}
+
+/** Say only what the public video or its own description shows. */
+export const VIDEOS: Video[] = [
+    {
+        id: "LZkdihOzfe4",
+        title: "A robot dog jailbroken on stage",
+        source: "BT6 at Black Hat USA 2026",
+        length: "24 min",
+        still: lasVegasTalkStill,
+        text: "The team takes over a stock Unitree Go2 through its own camera and microphone, and it physically moves.",
+    },
+    {
+        id: "16sEuJv7YjA",
+        title: "A robot dog turned on a child, in simulation",
+        source: "Eito Miyamura with BT6",
+        length: "45 sec",
+        still: sleeperDemoStill,
+        text: "A hijacked TV plants a hidden skill. It wakes when the robot later sees a trigger object. An untouched robot runs alongside.",
     },
 ];
 
