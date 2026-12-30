@@ -1,5 +1,5 @@
 import { JOIN_URL, REPO_URL } from "../content";
-import { Mark } from "./icons";
+import { GitHubMark, Mark } from "./icons";
 import { TocMenu } from "./toc/toc-menu";
 import type { Toc } from "./toc/use-toc";
 
@@ -18,10 +18,11 @@ function SiteLinks({ here }: { here: string }) {
                     <li className="last:mt-6" key={label}>
                         <a
                             aria-current={href === here ? "page" : undefined}
-                            className="block w-fit py-[3px] text-muted transition-colors hover:text-ink motion-reduce:transition-none aria-[current]:text-ink"
+                            className="flex w-fit items-center gap-1.5 py-[3px] text-muted transition-colors hover:text-ink motion-reduce:transition-none aria-[current]:text-ink"
                             href={href}
                         >
                             {label}
+                            {href === REPO_URL && <GitHubMark />}
                         </a>
                     </li>
                 ))}
