@@ -1,7 +1,6 @@
 import adrianWoodPhoto from "./assets/people/adrian-wood.webp";
 import adsDawsonPhoto from "./assets/people/ads-dawson.webp";
 import andreasMakrisPhoto from "./assets/people/andreas-makris.webp";
-import bt6Photo from "./assets/people/bt6.webp";
 import dustinFarleyPhoto from "./assets/people/dustin-farley.webp";
 import eitoMiyamuraPhoto from "./assets/people/eito-miyamura.webp";
 import mikeTakahashiPhoto from "./assets/people/mike-takahashi.webp";
@@ -177,13 +176,5 @@ export const CONTRIBUTORS: Contributor[] = [
         role: "Robot security researcher",
         detail: "Credited in the Black Hat USA 2026 talk",
         url: "https://x.com/Bin4ryDigit",
-    },
-    {
-        name: "BT6",
-        badge: "BT6",
-        photo: bt6Photo,
-        role: "Independent frontier AI red team",
-        detail: "Its research into hijacking robots through their cameras and microphones is where botsec began.",
-        url: BT6_URL,
     },
 ];

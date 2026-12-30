@@ -9,7 +9,7 @@ export function ContributorsPage() {
             <div className="px-5 pt-14 sm:px-8 xl:pt-[120px]">
                 <h1>Contributors</h1>
                 <p className="mt-6 max-w-[64ch] text-muted">
-                    The people and teams working on botsec.
+                    The people working on botsec.
                 </p>
                 <div className="mt-10">
                     <ContributorList people={CONTRIBUTORS} />
