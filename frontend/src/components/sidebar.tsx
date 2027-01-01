@@ -1,4 +1,4 @@
-import { JOIN_URL, REPO_URL, TOP_10_PATH } from "../content";
+import { JOIN_URL, MANIFESTO_PATH, REPO_URL, TOP_10_PATH } from "../content";
 import { GitHubMark, Mark } from "./icons";
 import { Soon } from "./soon";
 import { TocMenu } from "./toc/toc-menu";
@@ -6,6 +6,7 @@ import type { Toc } from "./toc/use-toc";
 
 const SITE_LINKS = [
     { label: "Home", href: "/" },
+    { label: "Manifesto", href: MANIFESTO_PATH },
     { label: "Top 10", href: TOP_10_PATH, soon: true },
     { label: "Contributors", href: "/contributors" },
     { label: "GitHub", href: REPO_URL },

@@ -17,7 +17,7 @@ export function Page({ current, children }: PageProps) {
         <div className="overflow-x-clip">
             <div className="mx-auto max-w-[800px] rail:grid rail:max-w-[1044px] rail:grid-cols-[196px_minmax(0,1fr)] rail:px-6 xl:max-w-[1208px] xl:grid-cols-[196px_800px_1fr] xl:px-0">
                 {/* One sticky rail between phone and full width, no box otherwise. */}
-                <div className="contents rail:sticky rail:top-0 rail:-ml-6 rail:flex rail:h-svh rail:flex-col rail:overflow-y-auto rail:pt-[clamp(24px,100svh-546px,126px)] rail:pb-7 rail:pl-6 xl:contents">
+                <div className="contents rail:sticky rail:top-0 rail:-ml-6 rail:flex rail:h-svh rail:flex-col rail:overflow-y-auto rail:pt-[clamp(24px,100svh-574px,126px)] rail:pb-7 rail:pl-6 xl:contents">
                     <Sidebar toc={toc} />
                     {toc.here && (
                         <div className="hidden rail:mt-7 rail:block xl:col-start-3 xl:row-start-1 xl:mt-0">
