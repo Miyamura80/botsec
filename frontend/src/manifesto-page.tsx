@@ -67,6 +67,9 @@ export function ManifestoPage() {
                 <Point title="Keep pace with the technology">
                     Robots, and the models that steer them, are changing fast. Security guidance that takes years to agree will describe machines people have stopped using. So we'll start small, publish early and revise often.
                 </Point>
+                <Point title="Begin with the model, then work down">
+                    We'll keep the first version light and look only at the AI model that decides what a robot does. Problems there can be tested without much hardware, so the work can move quickly. After that we'll move down the stack, through the controller and network to the firmware and hardware.
+                </Point>
                 <Point title="Start now, with whoever is ready">
                     botsec was started by{" "}
                     <a
