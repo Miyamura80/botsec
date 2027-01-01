@@ -60,7 +60,7 @@ export function ManifestoPage() {
         <Page current="manifesto">
             <article className="px-5 pt-14 sm:px-8 rail:pt-[120px]">
                 <p className="text-muted text-sm">Manifesto</p>
-                <h1 className="mt-3">Built to be handed over</h1>
+                <h1 className="mt-3">Robots need security that keeps up</h1>
                 <p className="mt-6 max-w-[62ch]">
                     AI models now steer machines that walk, lift and fly. Keeping those machines secure is a job for everyone who builds and uses them. Somebody has to start it.
                 </p>
