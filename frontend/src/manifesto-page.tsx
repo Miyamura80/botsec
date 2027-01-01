@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
-import { JoinButton } from "./components/join-button";
 import { Page } from "./components/page";
-import { LYSIOS_URL } from "./content";
+import { JOIN_URL, LYSIOS_URL, MAINTAIN_URL } from "./content";
 
 const STAGES = [
     {
@@ -15,7 +14,7 @@ const STAGES = [
     },
     {
         name: "Hand it over",
-        text: "Long-term stewards take charge.",
+        text: "Once the Top 10 is established, long-term stewards take charge.",
     },
 ];
 
@@ -83,15 +82,35 @@ export function ManifestoPage() {
                     Guidance only matters if people use it. We'll bring in the companies that make robots and the models behind them as we go, along with the people who test, insure and regulate them.
                 </Point>
                 <Point title="Then hand it over">
-                    botsec should end up with stewards who are better placed to look after it for the long term. We haven't chosen them or set a date. We'll work that out in the open, with the people who join.
+                    botsec should end up with stewards who are better placed to look after it for the long term. The time to do that is once the botsec Top 10 is established. We haven't chosen anyone yet, and we'll work it out in the open.
                 </Point>
                 <section className="mt-16 border-line border-t pt-10">
                     <h2 className="text-2xl">The path</h2>
                     <Stages />
                 </section>
-                <div className="mt-14">
-                    <JoinButton />
-                </div>
+                <section className="mt-16 border-line border-t pt-10">
+                    <h2 className="text-2xl">Could you help maintain it?</h2>
+                    <p className="mt-3 max-w-[60ch] text-muted">
+                        Once the Top 10 is established, botsec will need maintainers with support from across the industry. If that could be you or your organisation, we'd like to hear from you now.
+                    </p>
+                    <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                        <a
+                            className="inline-flex min-h-11 items-center rounded-md bg-ink px-4 text-sm text-white transition-colors hover:bg-black"
+                            href={MAINTAIN_URL}
+                            rel="noopener"
+                        >
+                            Get in touch
+                        </a>
+                        <a
+                            className="inline-flex min-h-11 items-center text-sm underline decoration-line underline-offset-4"
+                            href={JOIN_URL}
+                            rel="noopener"
+                        >
+                            Or help build it today
+                        </a>
+                    </div>
+                    <p className="mt-4 text-muted text-sm">Both open a public GitHub issue.</p>
+                </section>
             </article>
         </Page>
     );
