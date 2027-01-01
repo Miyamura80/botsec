@@ -5,7 +5,7 @@ import { JOIN_URL, LYSIOS_URL, MAINTAIN_URL } from "./content";
 const STAGES = [
     {
         name: "Start it",
-        text: "Lysios gets the work moving, in the open.",
+        text: "Lysios and initial partners get the work moving, in the open.",
         now: true,
     },
     {
@@ -76,7 +76,7 @@ export function ManifestoPage() {
                     >
                         Lysios
                     </a>
-                    , a public benefit corporation. Its job is to get botsec running and keep it moving, until others are ready to take it on.
+                    , a public benefit corporation, and initial partners. Our job is to get botsec running and keep it moving, until others are ready to take it on.
                 </Point>
                 <Point title="Earn the industry's support">
                     Guidance only matters if people use it. We'll bring in the companies that make robots and the models behind them as we go, along with the people who test, insure and regulate them.
