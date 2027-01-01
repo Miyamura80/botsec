@@ -22,7 +22,7 @@ function Point({ title, children }: { title: string; children: ReactNode }) {
     return (
         <section className="mt-14">
             <h2 className="text-2xl">{title}</h2>
-            <p className="mt-3 max-w-[60ch] text-muted">{children}</p>
+            <div className="mt-3 max-w-[60ch] space-y-4 text-muted">{children}</div>
         </section>
     );
 }
@@ -66,6 +66,17 @@ export function ManifestoPage() {
                 </p>
                 <Point title="Keep pace with the technology">
                     Robots, and the models that steer them, are changing fast. Security guidance that takes years to agree will describe machines people have stopped using. So we'll start small, publish early and revise often.
+                </Point>
+                <Point title="Build on what OWASP started">
+                    <p>
+                        OWASP showed that volunteers working in the open can change how a whole industry builds software. Its Top 10 gave developers and security teams a shared language. We're following that example, with help from people who have worked on OWASP projects.
+                    </p>
+                    <p>
+                        Robots also need something OWASP wasn't designed around. It grew up with web software, and its best-known list is revised every three or four years. Robots run on AI models that can be replaced within months, and a security flaw in one can hurt somebody. That calls for a small group that can revise quickly, with robot makers and hardware specialists involved from the start.
+                    </p>
+                    <p>
+                        OWASP has robotics projects of its own under way. We want to learn from them, and for our work to be useful to them.
+                    </p>
                 </Point>
                 <Point title="Begin with the model, then work down">
                     We'll keep the first version light and look only at the AI model that decides what a robot does. Problems there can be tested without much hardware, so the work can move quickly. After that we'll move down the stack, through the controller and network to the firmware and hardware.
