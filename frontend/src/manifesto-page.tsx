@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Page } from "./components/page";
-import { JOIN_URL, LYSIOS_URL, MAINTAIN_URL } from "./content";
+import { BT6_URL, JOIN_URL, LYSIOS_URL, MAINTAIN_URL } from "./content";
 
 const STAGES = [
     {
@@ -72,7 +72,15 @@ export function ManifestoPage() {
                         OWASP proved that open, volunteer work can change an industry. We're following its lead.
                     </p>
                     <p>
-                        But it grew up with web software, and its best-known list is revised every three or four years. Robots run on AI models that can be replaced within months, and their flaws can hurt people. They need a smaller, faster group with robot makers in it.
+                        But it grew up with web software. The newest way to attack a robot is through the AI model that steers it, and those models keep changing. Securing them takes people who test frontier models constantly. That's what Lysios and its red team,{" "}
+                        <a
+                            className="text-ink underline decoration-line underline-offset-4"
+                            href={BT6_URL}
+                            rel="noopener"
+                        >
+                            BT6
+                        </a>
+                        , do.
                     </p>
                     <p>
                         OWASP has robotics projects too. We want to learn from them and be useful to them.
